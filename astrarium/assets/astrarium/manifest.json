@@ -1,0 +1,1192 @@
+{
+  "version": 2,
+  "generatedAt": "2026-12-29T13:21:06",
+  "entry": {
+    "tier": "high",
+    "ultra": "astrarium-ultra.glb",
+    "policy": "ultra streamed after ready on the high tier; ?quality=ultra forces eager ultra; ?ultra=0 disables"
+  },
+  "files": {
+    "astrarium-high.glb": {
+      "bytes": 97134076
+    },
+    "astrarium-low.glb": {
+      "bytes": 12484308
+    },
+    "astrarium-medium.glb": {
+      "bytes": 35416308
+    },
+    "astrarium-ultra.glb": {
+      "bytes": 90239512
+    },
+    "astrarium_env.hdr": {
+      "bytes": 6744306
+    },
+    "floor_albedo.webp": {
+      "bytes": 2473478
+    },
+    "floor_metal.webp": {
+      "bytes": 494338
+    },
+    "floor_normal.webp": {
+      "bytes": 253480
+    },
+    "floor_rough.webp": {
+      "bytes": 154132
+    },
+    "frieze_albedo.webp": {
+      "bytes": 1084228
+    },
+    "frieze_height.webp": {
+      "bytes": 311830
+    },
+    "frieze_normal.webp": {
+      "bytes": 387722
+    },
+    "glow_soft.png": {
+      "bytes": 9045
+    },
+    "lightmap_arch.webp": {
+      "bytes": 2103966
+    },
+    "mote_soft.png": {
+      "bytes": 1543
+    },
+    "stills/armillary.webp": {
+      "bytes": 334892
+    },
+    "stills/dome-telescope.webp": {
+      "bytes": 403218
+    },
+    "stills/fireplace.webp": {
+      "bytes": 404084
+    },
+    "stills/hero.webp": {
+      "bytes": 425822
+    },
+    "stills/scriptorium.webp": {
+      "bytes": 202954
+    }
+  },
+  "totalBytes": 251063242,
+  "externalMaps": {
+    "floor_albedo.webp": {
+      "bytes": 2473478,
+      "width": 4096,
+      "height": 4096,
+      "quality": 90,
+      "sha256": "eb4a1620aa89"
+    },
+    "floor_normal.webp": {
+      "bytes": 253480,
+      "width": 2048,
+      "height": 2048,
+      "quality": 90,
+      "sha256": "ff43f986677a"
+    },
+    "floor_rough.webp": {
+      "bytes": 154132,
+      "width": 2048,
+      "height": 2048,
+      "quality": 88,
+      "sha256": "5a1a26092a7d"
+    },
+    "floor_metal.webp": {
+      "bytes": 494338,
+      "width": 2048,
+      "height": 2048,
+      "quality": 88,
+      "sha256": "5baaea65ba4b"
+    },
+    "frieze_albedo.webp": {
+      "bytes": 1084228,
+      "width": 4096,
+      "height": 1024,
+      "quality": 90,
+      "sha256": "44ca8934001d"
+    },
+    "frieze_normal.webp": {
+      "bytes": 387722,
+      "width": 2048,
+      "height": 512,
+      "quality": 90,
+      "sha256": "8beef11b2025"
+    },
+    "frieze_height.webp": {
+      "bytes": 311830,
+      "width": 4096,
+      "height": 512,
+      "quality": 90,
+      "sha256": "ed4be3908fc0"
+    },
+    "lightmap_arch.webp": {
+      "bytes": 2103966,
+      "width": 4096,
+      "height": 4096,
+      "quality": 90,
+      "sha256": "408e1e1de9d4"
+    }
+  },
+  "hdr": {
+    "bytes": 6744306,
+    "file": "astrarium_env.hdr"
+  },
+  "sourceTextures": {
+    "stone_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "stone_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "stone_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "plaster_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "plaster_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "plaster_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "walnut_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "walnut_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "walnut_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "brass_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "brass_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "brass_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "books_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "books_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "books_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "parchment_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "parchment_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "parchment_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "atlas_pages_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "armillary_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "armillary_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "armillary_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "celestial_globe_albedo": {
+      "spec": [
+        4096,
+        2048
+      ],
+      "actual": [
+        4096,
+        2048
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          2048
+        ],
+        "medium": [
+          2048,
+          1024
+        ],
+        "low": [
+          1024,
+          512
+        ]
+      }
+    },
+    "celestial_globe_normal": {
+      "spec": [
+        2048,
+        1024
+      ],
+      "actual": [
+        2048,
+        1024
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          1024
+        ],
+        "medium": [
+          1024,
+          512
+        ],
+        "low": [
+          512,
+          256
+        ]
+      }
+    },
+    "celestial_globe_orm": {
+      "spec": [
+        2048,
+        1024
+      ],
+      "actual": [
+        2048,
+        1024
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          1024
+        ],
+        "medium": [
+          1024,
+          512
+        ],
+        "low": [
+          512,
+          256
+        ]
+      }
+    },
+    "terrestrial_globe_albedo": {
+      "spec": [
+        4096,
+        2048
+      ],
+      "actual": [
+        4096,
+        2048
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          2048
+        ],
+        "medium": [
+          2048,
+          1024
+        ],
+        "low": [
+          1024,
+          512
+        ]
+      }
+    },
+    "dome_albedo": {
+      "spec": [
+        4096,
+        2048
+      ],
+      "actual": [
+        4096,
+        2048
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          2048
+        ],
+        "medium": [
+          2048,
+          1024
+        ],
+        "low": [
+          1024,
+          512
+        ]
+      }
+    },
+    "dome_normal": {
+      "spec": [
+        2048,
+        1024
+      ],
+      "actual": [
+        2048,
+        1024
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          1024
+        ],
+        "medium": [
+          1024,
+          512
+        ],
+        "low": [
+          512,
+          256
+        ]
+      }
+    },
+    "dome_orm": {
+      "spec": [
+        2048,
+        1024
+      ],
+      "actual": [
+        2048,
+        1024
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          1024
+        ],
+        "medium": [
+          1024,
+          512
+        ],
+        "low": [
+          512,
+          256
+        ]
+      }
+    },
+    "window_albedo": {
+      "spec": [
+        4096,
+        2048
+      ],
+      "actual": [
+        4096,
+        2048
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          2048
+        ],
+        "medium": [
+          2048,
+          1024
+        ],
+        "low": [
+          1024,
+          512
+        ]
+      }
+    },
+    "rug_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "rug_normal": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "rug_orm": {
+      "spec": [
+        2048,
+        2048
+      ],
+      "actual": [
+        2048,
+        2048
+      ],
+      "primary": false,
+      "tiers": {
+        "high": [
+          2048,
+          2048
+        ],
+        "medium": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      }
+    },
+    "crest_albedo": {
+      "spec": [
+        4096,
+        4096
+      ],
+      "actual": [
+        4096,
+        4096
+      ],
+      "primary": true,
+      "tiers": {
+        "high": [
+          4096,
+          4096
+        ],
+        "medium": [
+          2048,
+          2048
+        ],
+        "low": [
+          1024,
+          1024
+        ]
+      }
+    }
+  },
+  "runtimeGlbs": {
+    "high": {
+      "bytes": 97134076,
+      "sha256": "eff33d1c3dab",
+      "nodes": 31,
+      "meshes": 21,
+      "primitives": 117,
+      "missingUv": 0,
+      "triangles": 1343616,
+      "materials": 38,
+      "images": 34,
+      "imageBytes": 41365548,
+      "maxImagePx": 4096,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization"
+      ],
+      "imageNames": [
+        "stone_albedo",
+        "stone_normal",
+        "stone_orm",
+        "plaster_albedo",
+        "plaster_normal",
+        "plaster_orm",
+        "walnut_albedo",
+        "walnut_normal",
+        "walnut_orm",
+        "brass_albedo",
+        "brass_normal",
+        "brass_orm",
+        "armillary_albedo",
+        "armillary_normal",
+        "armillary_orm",
+        "celestial_globe_albedo",
+        "celestial_globe_normal",
+        "celestial_globe_orm",
+        "terrestrial_globe_albedo",
+        "books_albedo",
+        "books_normal",
+        "books_orm",
+        "parchment_albedo",
+        "parchment_normal",
+        "parchment_orm",
+        "atlas_pages_albedo",
+        "dome_albedo",
+        "dome_normal",
+        "dome_orm",
+        "window_albedo",
+        "rug_albedo",
+        "rug_normal",
+        "rug_orm",
+        "crest_albedo"
+      ],
+      "buildMs": 69665,
+      "texturesEmbedded": true,
+      "textureTiers": "34 webp textures",
+      "missingRequiredNodes": [],
+      "hasRequiredNodes": true,
+      "hasUv0Everywhere": true
+    },
+    "medium": {
+      "bytes": 35416308,
+      "sha256": "dd3a4f6ecef1",
+      "nodes": 31,
+      "meshes": 21,
+      "primitives": 117,
+      "missingUv": 0,
+      "triangles": 584036,
+      "materials": 38,
+      "images": 34,
+      "imageBytes": 11291966,
+      "maxImagePx": 2048,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization"
+      ],
+      "imageNames": [
+        "stone_albedo",
+        "stone_normal",
+        "stone_orm",
+        "plaster_albedo",
+        "plaster_normal",
+        "plaster_orm",
+        "walnut_albedo",
+        "walnut_normal",
+        "walnut_orm",
+        "brass_albedo",
+        "brass_normal",
+        "brass_orm",
+        "armillary_albedo",
+        "armillary_normal",
+        "armillary_orm",
+        "celestial_globe_albedo",
+        "celestial_globe_normal",
+        "celestial_globe_orm",
+        "terrestrial_globe_albedo",
+        "books_albedo",
+        "books_normal",
+        "books_orm",
+        "parchment_albedo",
+        "parchment_normal",
+        "parchment_orm",
+        "atlas_pages_albedo",
+        "dome_albedo",
+        "dome_normal",
+        "dome_orm",
+        "window_albedo",
+        "rug_albedo",
+        "rug_normal",
+        "rug_orm",
+        "crest_albedo"
+      ],
+      "buildMs": 23894,
+      "texturesEmbedded": true,
+      "textureTiers": "34 webp textures",
+      "missingRequiredNodes": [],
+      "hasRequiredNodes": true,
+      "hasUv0Everywhere": true
+    },
+    "low": {
+      "bytes": 12484308,
+      "sha256": "a838ab3e9425",
+      "nodes": 30,
+      "meshes": 20,
+      "primitives": 112,
+      "missingUv": 0,
+      "triangles": 233407,
+      "materials": 38,
+      "images": 34,
+      "imageBytes": 2576834,
+      "maxImagePx": 1024,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization"
+      ],
+      "imageNames": [
+        "stone_albedo",
+        "stone_normal",
+        "stone_orm",
+        "plaster_albedo",
+        "plaster_normal",
+        "plaster_orm",
+        "walnut_albedo",
+        "walnut_normal",
+        "walnut_orm",
+        "brass_albedo",
+        "brass_normal",
+        "brass_orm",
+        "armillary_albedo",
+        "armillary_normal",
+        "armillary_orm",
+        "celestial_globe_albedo",
+        "celestial_globe_normal",
+        "celestial_globe_orm",
+        "terrestrial_globe_albedo",
+        "books_albedo",
+        "books_normal",
+        "books_orm",
+        "parchment_albedo",
+        "parchment_normal",
+        "parchment_orm",
+        "atlas_pages_albedo",
+        "dome_albedo",
+        "dome_normal",
+        "dome_orm",
+        "window_albedo",
+        "rug_albedo",
+        "rug_normal",
+        "rug_orm",
+        "crest_albedo"
+      ],
+      "buildMs": 16202,
+      "texturesEmbedded": true,
+      "textureTiers": "34 webp textures",
+      "missingRequiredNodes": [],
+      "hasRequiredNodes": true,
+      "hasUv0Everywhere": true
+    },
+    "ultra": {
+      "bytes": 90239512,
+      "sha256": "a4f382510fef",
+      "nodes": 30,
+      "meshes": 20,
+      "primitives": 106,
+      "missingUv": 0,
+      "triangles": 2548155,
+      "materials": 36,
+      "images": 0,
+      "imageBytes": 0,
+      "maxImagePx": 0,
+      "extensions": [
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization"
+      ],
+      "imageNames": [],
+      "buildMs": 6984,
+      "texturesEmbedded": false,
+      "textureTiers": "reuses high-tier GPU textures",
+      "missingRequiredNodes": [],
+      "hasRequiredNodes": true,
+      "hasUv0Everywhere": true
+    }
+  }
+}

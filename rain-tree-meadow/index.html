@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07191d">
+  <meta name="description" content="A real-time procedural study of a Samanea saman rain tree in a wildflower meadow with ponds, frogs, birds, wind, day and night, and a living soundscape.">
+  <title>Samanea saman — Rain Tree Meadow</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307191d'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%2354e6d6' stroke-width='2' opacity='.55'/%3E%3Cpath d='M32 17.5C21 17.5 12.5 23 10.5 31.5c5.5-2.3 10.8-1.9 15.9 1.1 1.6-1 3.6-1.6 5.6-1.6s4 .6 5.6 1.6c5.1-3 10.4-3.4 15.9-1.1C51.5 23 43 17.5 32 17.5Z' fill='%23f2cf7a'/%3E%3Cpath d='M32 30v17' stroke='%23f2cf7a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M19 49.5c4.2 2.2 8.6 3.2 13 3.2s8.8-1 13-3.2' fill='none' stroke='%2354e6d6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DsgKdWFi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DkfMoDqM.css">
+</head>
+<body class="not-started">
+  <canvas id="scene" aria-label="Procedural rain tree in a wildflower meadow beside ponds with frogs"></canvas>
+
+  <header class="brand" aria-label="Scene title">
+    <span class="brand-crest" aria-hidden="true">
+      <svg viewBox="0 0 64 64" focusable="false">
+        <circle cx="32" cy="32" r="29" fill="rgba(4,18,22,.55)" stroke="#54e6d6" stroke-opacity=".5" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#54e6d6" stroke-opacity=".32" stroke-width="1" stroke-dasharray="2.5 4.5"/>
+        <path d="M32 1.8v4.4M32 57.8v4.4M1.8 32h4.4M57.8 32h4.4" stroke="#54e6d6" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+        <path d="M32 17.5C21 17.5 12.5 23 10.5 31.5c5.5-2.3 10.8-1.9 15.9 1.1 1.6-1 3.6-1.6 5.6-1.6s4 .6 5.6 1.6c5.1-3 10.4-3.4 15.9-1.1C51.5 23 43 17.5 32 17.5Z" fill="#f2cf7a"/>
+        <path d="M32 31v15m0-6.5c-2.2-1.4-4.4-2.6-6.8-3.4M32 38c2.2-1.4 4.4-2.6 6.8-3.4" fill="none" stroke="#f2cf7a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M19 49.5c4.2 2.2 8.6 3.2 13 3.2s8.8-1 13-3.2" fill="none" stroke="#54e6d6" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+        <path d="M25.5 55.5h13" stroke="#54e6d6" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
+        <path d="M32 4.2l2.3 3-2.3 3-2.3-3Z" fill="#54e6d6"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-kicker">Samanea saman</span>
+      <span class="brand-sub">Rain Tree · Meadow Study</span>
+    </span>
+  </header>
+
+  <div id="hint" class="hint" aria-hidden="true">
+    <span class="hint-arrows">←</span>
+    <span class="hint-text">Drag to look around</span>
+    <span class="hint-arrows">→</span>
+  </div>
+
+  <aside id="hud" class="hud" aria-label="Scene controls">
+    <div id="hud-body" class="hud-body">
+      <span class="slate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+      <div class="hud-top">
+        <div class="time-readout">
+          <span id="time-value" class="time-value">08:24</span>
+          <span id="phase-label" class="phase-label">Morning</span>
+        </div>
+        <button id="play-btn" class="icon-btn play-btn is-playing" type="button" aria-label="Pause day cycle" title="Play / pause (Space)">
+          <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+          <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <input id="time-slider" class="range time-range" type="range" min="0" max="24" step="0.01" value="8.4" aria-label="Time of day">
+      <div class="time-ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+
+      <div class="row speed-row">
+        <span class="field-label">Cycle speed</span>
+        <div id="speed-group" class="chips" role="group" aria-label="Cycle speed">
+          <button type="button" data-speed="0.5">½×</button>
+          <button type="button" data-speed="1" class="active">1×</button>
+          <button type="button" data-speed="2">2×</button>
+          <button type="button" data-speed="4">4×</button>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <span class="field-label"><svg class="ico ico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Wind</span>
+          <span id="wind-value" class="field-value">Breeze &amp; gusts</span>
+        </div>
+        <input id="wind-slider" class="range wind-range" type="range" min="0" max="100" step="1" value="55" aria-label="Wind strength">
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <span class="field-label">Sound</span>
+          <span id="sound-state" class="field-value">Ambience on</span>
+        </div>
+        <div class="sound-row">
+          <button id="sound-btn" class="icon-btn sound-btn" type="button" aria-label="Mute sound" title="Sound (M)">
+            <svg class="ico ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.6a.6.6 0 0 0 1-.45V6.35a.6.6 0 0 0-1-.45L7.2 9.5H4Z" fill="currentColor"/><path d="M15.5 8.6a5 5 0 0 1 0 6.8M18.2 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg class="ico ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.3 3.6a.6.6 0 0 0 1-.45V6.35a.6.6 0 0 0-1-.45L7.2 9.5H4Z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <input id="volume-slider" class="range volume-range" type="range" min="0" max="100" step="1" value="75" aria-label="Volume">
+        </div>
+      </div>
+    </div>
+    <button id="hud-toggle" class="hud-toggle" type="button" aria-label="Collapse controls" aria-expanded="true" aria-controls="hud-body" title="Controls (H)">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8m4 0h4M4 12h3m4 0h9M4 17h11m4 0h1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="7" r="2" fill="currentColor"/><circle cx="9" cy="12" r="2" fill="currentColor"/><circle cx="17" cy="17" r="2" fill="currentColor"/></svg>
+    </button>
+  </aside>
+
+  <div id="start-overlay" class="start-overlay">
+    <div class="start-inner">
+      <span class="slate-corners start-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+      <div class="start-head">
+        <span class="start-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false">
+            <circle cx="32" cy="32" r="29" fill="rgba(4,18,22,.55)" stroke="#54e6d6" stroke-opacity=".5" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#54e6d6" stroke-opacity=".32" stroke-width="1" stroke-dasharray="2.5 4.5"/>
+            <path d="M32 1.8v4.4M32 57.8v4.4M1.8 32h4.4M57.8 32h4.4" stroke="#54e6d6" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+            <path d="M32 17.5C21 17.5 12.5 23 10.5 31.5c5.5-2.3 10.8-1.9 15.9 1.1 1.6-1 3.6-1.6 5.6-1.6s4 .6 5.6 1.6c5.1-3 10.4-3.4 15.9-1.1C51.5 23 43 17.5 32 17.5Z" fill="#f2cf7a"/>
+            <path d="M32 31v15m0-6.5c-2.2-1.4-4.4-2.6-6.8-3.4M32 38c2.2-1.4 4.4-2.6 6.8-3.4" fill="none" stroke="#f2cf7a" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M19 49.5c4.2 2.2 8.6 3.2 13 3.2s8.8-1 13-3.2" fill="none" stroke="#54e6d6" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+            <path d="M25.5 55.5h13" stroke="#54e6d6" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
+            <path d="M32 4.2l2.3 3-2.3 3-2.3-3Z" fill="#54e6d6"/>
+          </svg>
+        </span>
+        <div class="start-headings">
+          <p class="start-kicker">A Wild Meadow Study</p>
+          <span class="start-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <h1 class="start-title">Samanea<br><em>saman</em></h1>
+      <p class="start-copy">The rain tree, alone in a wildflower meadow — its spreading crown rustling above small frog ponds, from first light and morning birdsong to golden hour, firefly dusk and the quiet of night.</p>
+
+      <button id="start-btn" class="start-btn" type="button">
+        <span>Enter the meadow</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="start-note"><span>Sound on for the full ambience</span><span class="start-note-dot" aria-hidden="true"></span><span>Drag to look around</span></p>
+    </div>
+    <p class="start-foot">Procedural field study · native three.js</p>
+  </div>
+
+  <div id="fallback" class="fallback" hidden>
+    <p>This scene needs WebGL and JavaScript enabled in a modern browser.</p>
+  </div>
+
+</body>
+</html>

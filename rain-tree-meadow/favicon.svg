@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Three.js app">
+  <rect width="64" height="64" rx="14" fill="#0b0d10"/>
+  <path d="M32 11 52 23v18L32 53 12 41V23Z" fill="none" stroke="#8ea3b8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 11v42M12 23l20 12 20-12M12 41l20-12 20 12" fill="none" stroke="#8ea3b8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

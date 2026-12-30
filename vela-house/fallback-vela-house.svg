@@ -1,0 +1,501 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="vela-fallback-title vela-fallback-desc">
+  <title id="vela-fallback-title">Vela House at dusk</title>
+  <desc id="vela-fallback-desc">A static illustrated dusk view of a cantilevered concrete and cedar house glowing warmly on a cliff above a moonlit, starry sea.</desc>
+
+  <defs>
+    <!-- Sky, sea and atmospheric gradients -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060f22" />
+      <stop offset="0.32" stop-color="#102546" />
+      <stop offset="0.6" stop-color="#27456f" />
+      <stop offset="0.82" stop-color="#6f6782" />
+      <stop offset="0.94" stop-color="#c1877a" />
+      <stop offset="1" stop-color="#e7aa79" />
+    </linearGradient>
+    <linearGradient id="horizonGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0b27f" stop-opacity="0" />
+      <stop offset="0.42" stop-color="#f6bb84" stop-opacity="0.72" />
+      <stop offset="0.7" stop-color="#d08c76" stop-opacity="0.38" />
+      <stop offset="1" stop-color="#b47977" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c5874" />
+      <stop offset="0.12" stop-color="#294562" />
+      <stop offset="0.46" stop-color="#162f4c" />
+      <stop offset="1" stop-color="#08162b" />
+    </linearGradient>
+    <linearGradient id="leftShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050c18" stop-opacity="0.78" />
+      <stop offset="0.36" stop-color="#081222" stop-opacity="0.42" />
+      <stop offset="0.62" stop-color="#081222" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bottomShade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#050b16" stop-opacity="0.72" />
+      <stop offset="0.28" stop-color="#050b16" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Moon and warm light -->
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#eef2ff" stop-opacity="0.52" />
+      <stop offset="0.3" stop-color="#c5d6f5" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#9cb6e4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="moonDisc" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#fffdf2" />
+      <stop offset="0.65" stop-color="#e9edf6" />
+      <stop offset="1" stop-color="#c5d0e3" />
+    </radialGradient>
+    <linearGradient id="warmWindow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe2ab" />
+      <stop offset="0.5" stop-color="#f6bf76" />
+      <stop offset="1" stop-color="#cb7b45" />
+    </linearGradient>
+    <linearGradient id="warmWindowDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd99b" />
+      <stop offset="0.55" stop-color="#e99b59" />
+      <stop offset="1" stop-color="#a95c38" />
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd99b" stop-opacity="0.85" />
+      <stop offset="0.35" stop-color="#f5ae5d" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#e9994b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="spillGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7b96f" stop-opacity="0.46" />
+      <stop offset="1" stop-color="#f2a35b" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Materials -->
+    <linearGradient id="concreteLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#98938b" />
+      <stop offset="0.5" stop-color="#767572" />
+      <stop offset="1" stop-color="#565a60" />
+    </linearGradient>
+    <linearGradient id="concreteDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e6164" />
+      <stop offset="1" stop-color="#3c434d" />
+    </linearGradient>
+    <linearGradient id="cedar" x1="0" y1="0" x2="1" y2="0.75">
+      <stop offset="0" stop-color="#b16f44" />
+      <stop offset="0.5" stop-color="#965530" />
+      <stop offset="1" stop-color="#603820" />
+    </linearGradient>
+    <linearGradient id="cedarShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2a19" />
+      <stop offset="1" stop-color="#2a1a15" />
+    </linearGradient>
+    <linearGradient id="deckWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7e4c30" />
+      <stop offset="0.45" stop-color="#a9663f" />
+      <stop offset="1" stop-color="#c98a58" />
+    </linearGradient>
+
+    <!-- Cliff -->
+    <linearGradient id="cliffBody" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#48535b" />
+      <stop offset="0.42" stop-color="#2f3b47" />
+      <stop offset="1" stop-color="#111d2d" />
+    </linearGradient>
+    <linearGradient id="cliffLit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a8069" />
+      <stop offset="0.42" stop-color="#5d5b5b" />
+      <stop offset="1" stop-color="#303944" />
+    </linearGradient>
+    <linearGradient id="fogBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9cabc4" stop-opacity="0" />
+      <stop offset="0.35" stop-color="#a9b5cb" stop-opacity="0.35" />
+      <stop offset="0.7" stop-color="#8f9cb8" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#8f9cb8" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="blurTiny" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+  </defs>
+
+  <!-- ================================================================ -->
+  <!-- Sky                                                              -->
+  <!-- ================================================================ -->
+  <rect width="1600" height="600" fill="url(#sky)" />
+
+  <!-- Stars -->
+  <g fill="#eef2ff">
+    <circle cx="112" cy="96" r="1.4" opacity="0.7" />
+    <circle cx="204" cy="176" r="1.1" opacity="0.55" />
+    <circle cx="286" cy="74" r="1.8" opacity="0.85" />
+    <circle cx="344" cy="146" r="1.1" opacity="0.62" />
+    <circle cx="412" cy="92" r="1.2" opacity="0.7" />
+    <circle cx="486" cy="48" r="1.6" opacity="0.8" />
+    <circle cx="548" cy="118" r="1" opacity="0.6" />
+    <circle cx="652" cy="62" r="1.5" opacity="0.76" />
+    <circle cx="704" cy="138" r="1.9" opacity="0.9" />
+    <circle cx="764" cy="88" r="1" opacity="0.58" />
+    <circle cx="836" cy="172" r="1.4" opacity="0.76" />
+    <circle cx="892" cy="52" r="1.8" opacity="0.86" />
+    <circle cx="950" cy="122" r="1.1" opacity="0.65" />
+    <circle cx="1012" cy="70" r="1.4" opacity="0.72" />
+    <circle cx="1088" cy="158" r="1" opacity="0.55" />
+    <circle cx="1144" cy="48" r="1.7" opacity="0.82" />
+    <circle cx="1212" cy="104" r="1.2" opacity="0.68" />
+    <circle cx="1284" cy="58" r="1.5" opacity="0.75" />
+    <circle cx="1352" cy="142" r="1.2" opacity="0.64" />
+    <circle cx="1432" cy="82" r="1.7" opacity="0.82" />
+    <circle cx="1506" cy="170" r="1.1" opacity="0.58" />
+    <circle cx="1550" cy="96" r="1.3" opacity="0.7" />
+    <circle cx="176" cy="284" r="0.9" opacity="0.42" />
+    <circle cx="322" cy="262" r="1" opacity="0.48" />
+    <circle cx="588" cy="226" r="1.1" opacity="0.5" />
+    <circle cx="678" cy="292" r="0.9" opacity="0.42" />
+    <circle cx="820" cy="252" r="1" opacity="0.46" />
+    <circle cx="906" cy="312" r="1.2" opacity="0.48" />
+    <circle cx="1042" cy="234" r="1.1" opacity="0.5" />
+    <circle cx="1196" cy="276" r="1" opacity="0.42" />
+    <circle cx="1310" cy="214" r="1.2" opacity="0.48" />
+    <circle cx="1468" cy="248" r="1" opacity="0.5" />
+    <circle cx="46" cy="318" r="0.9" opacity="0.38" />
+    <circle cx="234" cy="360" r="0.9" opacity="0.34" />
+    <circle cx="1580" cy="292" r="0.9" opacity="0.4" />
+  </g>
+  <!-- Brighter star flares -->
+  <g fill="#ffffff">
+    <circle cx="704" cy="138" r="3.2" opacity="0.16" />
+    <circle cx="892" cy="52" r="3" opacity="0.14" />
+    <circle cx="1432" cy="82" r="3" opacity="0.14" />
+    <circle cx="286" cy="74" r="2.8" opacity="0.14" />
+  </g>
+
+  <!-- Moon with halo -->
+  <circle cx="602" cy="206" r="150" fill="url(#moonGlow)" />
+  <circle cx="602" cy="206" r="58" fill="#dfe8fb" opacity="0.18" filter="url(#blurSoft)" />
+  <circle cx="602" cy="206" r="43" fill="url(#moonDisc)" />
+  <g fill="#c2cde0" opacity="0.5">
+    <ellipse cx="588" cy="194" rx="9" ry="7" />
+    <ellipse cx="612" cy="212" rx="12" ry="9" />
+    <ellipse cx="590" cy="222" rx="6" ry="4" />
+    <circle cx="618" cy="190" r="3.5" />
+  </g>
+
+  <!-- High thin clouds -->
+  <g fill="#0b1932" opacity="0.52" filter="url(#blurTiny)">
+    <ellipse cx="250" cy="320" rx="230" ry="16" />
+    <ellipse cx="1300" cy="282" rx="270" ry="18" />
+    <ellipse cx="786" cy="366" rx="210" ry="12" />
+    <ellipse cx="1420" cy="384" rx="200" ry="14" />
+  </g>
+  <g fill="#c38a80" opacity="0.2" filter="url(#blurTiny)">
+    <ellipse cx="520" cy="512" rx="360" ry="12" />
+    <ellipse cx="980" cy="486" rx="300" ry="10" />
+  </g>
+
+  <!-- Afterglow on horizon -->
+  <rect x="0" y="516" width="1600" height="86" fill="url(#horizonGlow)" />
+  <ellipse cx="512" cy="592" rx="290" ry="26" fill="#f8c18c" opacity="0.44" filter="url(#blurSoft)" />
+
+  <!-- Distant headland silhouettes -->
+  <path d="M0 592c60-18 118-36 178-40 54-4 94 6 140 0 30-4 44-14 68-12v52Z" fill="#172943" opacity="0.82" />
+  <path d="M1176 592c48-16 72-46 118-68 54-26 82-48 148-56 50-6 104-10 158-10v134Z" fill="#12233b" opacity="0.9" />
+  <path d="M1260 590c52-14 84-36 126-56 54-24 112-30 214-36v94Z" fill="#1c3048" opacity="0.68" />
+
+  <!-- ================================================================ -->
+  <!-- Sea                                                              -->
+  <!-- ================================================================ -->
+  <rect x="0" y="588" width="1600" height="412" fill="url(#sea)" />
+  <rect x="0" y="586" width="1600" height="5" fill="#f4c394" opacity="0.36" />
+
+  <!-- Warm sun-path reflection on the left -->
+  <g fill="#f2b27e" opacity="0.34">
+    <rect x="452" y="606" width="132" height="3" rx="1.5" />
+    <rect x="470" y="622" width="98" height="2.6" rx="1.3" />
+    <rect x="440" y="640" width="140" height="2.2" rx="1.1" opacity="0.7" />
+    <rect x="478" y="662" width="74" height="2.4" rx="1.2" opacity="0.62" />
+    <rect x="460" y="686" width="104" height="2" rx="1" opacity="0.5" />
+    <rect x="486" y="714" width="54" height="2" rx="1" opacity="0.4" />
+  </g>
+
+  <!-- Moon path -->
+  <g fill="#dbe7fb">
+    <ellipse cx="602" cy="606" rx="74" ry="3.2" opacity="0.62" />
+    <ellipse cx="602" cy="620" rx="56" ry="2.8" opacity="0.52" />
+    <ellipse cx="604" cy="636" rx="42" ry="2.6" opacity="0.48" />
+    <ellipse cx="600" cy="656" rx="50" ry="2.4" opacity="0.38" />
+    <ellipse cx="605" cy="678" rx="28" ry="2.4" opacity="0.4" />
+    <ellipse cx="598" cy="704" rx="38" ry="2.2" opacity="0.3" />
+    <ellipse cx="604" cy="736" rx="22" ry="2.2" opacity="0.28" />
+    <ellipse cx="596" cy="772" rx="30" ry="2" opacity="0.22" />
+    <ellipse cx="606" cy="816" rx="18" ry="2" opacity="0.2" />
+    <ellipse cx="598" cy="862" rx="22" ry="1.8" opacity="0.15" />
+  </g>
+  <g fill="#adc5e9" opacity="0.32">
+    <rect x="280" y="632" width="88" height="2" rx="1" />
+    <rect x="194" y="672" width="120" height="2" rx="1" />
+    <rect x="322" y="704" width="72" height="2" rx="1" />
+    <rect x="126" y="742" width="148" height="2.2" rx="1.1" />
+    <rect x="252" y="790" width="106" height="2.2" rx="1.1" />
+    <rect x="110" y="842" width="170" height="2.4" rx="1.2" />
+    <rect x="724" y="670" width="92" height="2" rx="1" />
+    <rect x="770" y="730" width="138" height="2.4" rx="1.2" />
+    <rect x="700" y="812" width="190" height="2.4" rx="1.2" />
+    <rect x="880" y="884" width="240" height="2.6" rx="1.3" />
+    <rect x="1400" y="682" width="120" height="2" rx="1" opacity="0.6" />
+    <rect x="1340" y="764" width="190" height="2.4" rx="1.2" opacity="0.6" />
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- Headland cliff                                                    -->
+  <!-- ================================================================ -->
+  <!-- Main mass -->
+  <path d="M668 1000c20-86 44-156 92-214 42-52 92-86 168-116 64-26 144-44 238-58 112-16 250-28 434-44v432Z" fill="url(#cliffBody)" />
+
+  <!-- Warm-lit upper faceted planes -->
+  <path d="M748 830c40-64 90-104 148-132 54-26 118-42 190-52l-58 96-146 62-64 80Z" fill="url(#cliffLit)" opacity="0.72" />
+  <path d="M842 636c54-32 122-54 202-65l36 48-180 46-88 58Z" fill="#77706a" opacity="0.72" />
+  <path d="M948 588c102-22 234-38 356-46l24 44-304 26-110 36Z" fill="#8b7e72" opacity="0.5" />
+  <!-- Deep faceted shadows -->
+  <path d="M1116 640l148-46 200-26v78l-254 32-154 72-94 12Z" fill="#1d2b3a" opacity="0.82" />
+  <path d="M940 820l150-104 144-56 198-30 168-18v170l-244 38-222 82-180 66Z" fill="#233240" opacity="0.8" />
+  <path d="M760 1000c22-70 54-124 104-168l108-2-42 92-34 78Z" fill="#182635" opacity="0.86" />
+  <path d="M1104 1000l52-132 122-86 182-48 140-16v282Z" fill="#101c2b" opacity="0.86" />
+  <path d="M1292 760l96-74 212-56v112l-176 34-92 46Z" fill="#2e3f4d" opacity="0.72" />
+  <!-- Rock strata hints -->
+  <g stroke="#8f8a82" stroke-width="1.4" opacity="0.26" fill="none">
+    <path d="M802 720l154-66 220-46" />
+    <path d="M858 782l176-68 236-42" />
+    <path d="M946 852l150-58 214-36" />
+    <path d="M1128 904l170-62 244-34" />
+  </g>
+
+  <!-- Plateau grass crown behind house -->
+  <path d="M948 590c84-22 210-40 332-46 122-6 236-8 320-8v28c-138 2-278 12-404 24-106 10-194 20-248 28Z" fill="#3e4b4c" opacity="0.76" />
+
+  <!-- Shoreline foam and rocks -->
+  <g fill="#b9c8dd" opacity="0.34">
+    <ellipse cx="712" cy="916" rx="86" ry="6" />
+    <ellipse cx="746" cy="954" rx="64" ry="5" />
+    <ellipse cx="834" cy="982" rx="100" ry="5" />
+    <ellipse cx="1168" cy="968" rx="120" ry="5" />
+    <ellipse cx="1380" cy="942" rx="90" ry="4" />
+  </g>
+  <g fill="#1a2837">
+    <path d="M678 934l42-44 54 18 26 44-58 28Z" />
+    <path d="M786 978l36-46 62 10 34 42-64 26Z" />
+    <path d="M1120 986l52-36 68 12 32 34-80 22Z" />
+    <path d="M1224 940l44-38 62 10 38 34-72 20Z" />
+  </g>
+  <g fill="#3b4a58">
+    <path d="M694 928l30-32 36 12 18 30-42 20Z" />
+    <path d="M802 972l26-34 44 8 22 30-44 18Z" />
+    <path d="M1236 934l32-28 42 8 26 24-50 14Z" />
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- House                                                            -->
+  <!-- ================================================================ -->
+
+  <!-- Warm light spilling onto the deck and cliff rim -->
+  <ellipse cx="960" cy="640" rx="280" ry="86" fill="url(#spillGlow)" />
+  <ellipse cx="1150" cy="610" rx="150" ry="44" fill="url(#spillGlow)" opacity="0.72" />
+
+  <!-- Terrace deck (cantilevers left of the living volume) -->
+  <path d="M720 592l278-12 22 16-280 14Z" fill="url(#deckWood)" />
+  <path d="M720 592l20 18 280-14v-6l-280 12Z" fill="#4a2c1d" />
+  <g stroke="#5f3521" stroke-width="1.3" opacity="0.72">
+    <path d="M744 590l16 16M780 588l16 15M818 586l15 15M856 584l15 14M896 582l14 13M936 580l14 13M974 578l13 12" />
+  </g>
+  <!-- Support fin beneath deck -->
+  <path d="M748 610l28 0 16 144-22 58-30-42Z" fill="url(#concreteLight)" opacity="0.88" />
+  <path d="M776 610l20 0 22 202-30-56Z" fill="#39434e" opacity="0.8" />
+
+  <!-- Terrace glass balustrade (minimal lines) -->
+  <g stroke="#d7c3a8" stroke-width="1.3" opacity="0.52" fill="none">
+    <path d="M716 566l280-12M716 566l4 26M800 562l4 25M884 559l4 24M968 556l4 24M994 555l4 24" />
+  </g>
+
+  <!-- Living volume: concrete wall + glow glass + bronze mullions -->
+  <rect x="818" y="522" width="46" height="92" fill="url(#concreteLight)" />
+  <g stroke="#4d5052" stroke-width="1" opacity="0.55">
+    <path d="M818 538h46M818 554h46M818 570h46M818 586h46M818 602h46" />
+  </g>
+  <rect x="864" y="522" width="244" height="92" fill="url(#warmWindow)" />
+  <!-- Living interior silhouettes -->
+  <g opacity="0.72">
+    <rect x="878" y="574" width="93" height="40" rx="3" fill="#8a5438" />
+    <rect x="884" y="562" width="38" height="18" rx="5" fill="#6f432d" />
+    <rect x="930" y="562" width="36" height="18" rx="5" fill="#7c4a30" />
+    <rect x="984" y="586" width="58" height="7" rx="2" fill="#5a3a2b" />
+    <rect x="1002" y="593" width="5" height="21" fill="#4b2f24" />
+    <rect x="1020" y="593" width="5" height="21" fill="#4b2f24" />
+    <rect x="1042" y="530" width="52" height="84" fill="#7c5c4e" opacity="0.86" />
+    <rect x="1052" y="560" width="32" height="34" rx="2" fill="#3b2a25" />
+  </g>
+  <!-- Firebox glow + lamp glow -->
+  <ellipse cx="1068" cy="580" rx="15" ry="18" fill="#ffd28d" opacity="0.86" />
+  <ellipse cx="1052" cy="560" rx="22" ry="20" fill="#ffbf72" opacity="0.3" filter="url(#blurTiny)" />
+  <circle cx="906" cy="552" r="6.5" fill="#ffe3ab" />
+  <circle cx="906" cy="552" r="22" fill="#ffcf8b" opacity="0.28" filter="url(#blurTiny)" />
+  <!-- Glass reflection streaks -->
+  <path d="M886 522l-20 92h22l24-92Z" fill="#ffffff" opacity="0.12" />
+  <path d="M1012 522l-26 92h10l26-92Z" fill="#ffffff" opacity="0.1" />
+  <!-- Bronze mullions and frame -->
+  <g fill="#2b1e18">
+    <rect x="860" y="520" width="8" height="96" />
+    <rect x="914" y="520" width="7" height="96" />
+    <rect x="968" y="520" width="7" height="96" />
+    <rect x="1022" y="520" width="7" height="96" />
+    <rect x="1076" y="520" width="8" height="96" />
+    <rect x="860" y="520" width="224" height="6" />
+    <rect x="860" y="612" width="224" height="6" />
+  </g>
+  <rect x="916" y="564" width="3" height="28" rx="1.4" fill="#d6a568" opacity="0.72" />
+  <rect x="1023" y="564" width="3" height="28" rx="1.4" fill="#d6a568" opacity="0.72" />
+
+  <!-- Concrete plinth -->
+  <rect x="806" y="616" width="312" height="24" fill="url(#concreteLight)" />
+  <g stroke="#474b50" stroke-width="1" opacity="0.55">
+    <path d="M806 626h312M806 636h312" />
+  </g>
+  <path d="M1118 640h22l8 38-22 2Z" fill="#4a5159" />
+  <path d="M806 640h48l-14 34-38 12Z" fill="#4d555e" opacity="0.76" />
+
+  <!-- Living roof slab (deep cantilever over the terrace) -->
+  <rect x="752" y="496" width="414" height="28" fill="url(#concreteLight)" />
+  <rect x="752" y="496" width="414" height="6" fill="#c0b09c" opacity="0.66" />
+  <path d="M752 524h414l-12 10H764Z" fill="#333c46" opacity="0.86" />
+  <g stroke="#4a4d50" stroke-width="1" opacity="0.5">
+    <path d="M752 508h414M752 516h414" />
+  </g>
+  <!-- Exterior soffit light strip -->
+  <rect x="770" y="528" width="46" height="3" rx="1.5" fill="#ffd596" opacity="0.9" />
+  <circle cx="792" cy="532" r="32" fill="#ffc67f" opacity="0.28" filter="url(#blurTiny)" />
+
+  <!-- Upper cedar volume: cantilevered to the right -->
+  <rect x="986" y="346" width="372" height="152" fill="url(#cedar)" />
+  <!-- Cedar board lines -->
+  <g stroke="#4d2c1a" stroke-width="2" opacity="0.55">
+    <path d="M1004 346v152M1022 346v152M1040 346v152M1058 346v152M1076 346v152M1272 346v152M1290 346v152M1308 346v152M1326 346v152M1344 346v152" />
+  </g>
+  <g stroke="#e1a26c" stroke-width="1" opacity="0.3">
+    <path d="M1006 346v152M1024 346v152M1042 346v152M1060 346v152M1078 346v152M1274 346v152M1292 346v152M1310 346v152M1328 346v152" />
+  </g>
+  <!-- Cedar shade under roof overhang -->
+  <rect x="986" y="346" width="372" height="13" fill="#3f2416" opacity="0.6" />
+
+  <!-- Bedroom window -->
+  <rect x="1088" y="374" width="168" height="82" fill="url(#warmWindow)" />
+  <!-- Bedroom silhouettes -->
+  <g opacity="0.72">
+    <rect x="1110" y="426" width="106" height="28" rx="4" fill="#a86743" />
+    <rect x="1118" y="414" width="42" height="18" rx="5" fill="#c4855b" />
+    <rect x="1164" y="414" width="42" height="18" rx="5" fill="#b77851" />
+    <rect x="1224" y="438" width="23" height="18" rx="2" fill="#6b4632" />
+  </g>
+  <circle cx="1236" cy="427" r="6" fill="#ffe4ad" />
+  <circle cx="1236" cy="427" r="21" fill="#ffcf8b" opacity="0.3" filter="url(#blurTiny)" />
+  <path d="M1112 374l-18 82h18l20-82Z" fill="#ffffff" opacity="0.12" />
+  <!-- Bronze frames -->
+  <g fill="#2b1e18">
+    <rect x="1084" y="372" width="7" height="86" />
+    <rect x="1140" y="372" width="6" height="86" />
+    <rect x="1196" y="372" width="6" height="86" />
+    <rect x="1252" y="372" width="7" height="86" />
+    <rect x="1084" y="372" width="175" height="6" />
+    <rect x="1084" y="452" width="175" height="6" />
+  </g>
+
+  <!-- Right side window (angled warm sliver) -->
+  <path d="M1316 382l42-12v62l-42 12Z" fill="#d98d52" opacity="0.84" />
+  <path d="M1337 374v62" stroke="#2b1e18" stroke-width="4" />
+  <path d="M1316 382l42-12M1316 444l42-12" stroke="#2b1e18" stroke-width="4" fill="none" />
+
+  <!-- Cedar solar fins on the front -->
+  <g fill="#8f4f2c">
+    <rect x="1070" y="346" width="7" height="152" />
+    <rect x="1274" y="346" width="7" height="152" />
+    <rect x="1296" y="346" width="7" height="152" />
+    <rect x="1318" y="346" width="7" height="152" />
+    <rect x="1340" y="346" width="7" height="152" />
+  </g>
+  <g fill="#3f2416" opacity="0.5">
+    <rect x="1077" y="346" width="3" height="152" />
+    <rect x="1281" y="346" width="3" height="152" />
+    <rect x="1303" y="346" width="3" height="152" />
+    <rect x="1325" y="346" width="3" height="152" />
+  </g>
+
+  <!-- Concrete tray/soffit under the cantilevered bedroom -->
+  <rect x="970" y="496" width="404" height="22" fill="url(#concreteDark)" />
+  <rect x="970" y="496" width="404" height="4" fill="#a99a88" opacity="0.42" />
+  <rect x="1374" y="496" width="22" height="28" fill="#333c46" />
+
+  <!-- Upper concrete roof slab -->
+  <rect x="958" y="326" width="438" height="24" fill="url(#concreteLight)" />
+  <rect x="958" y="326" width="438" height="5" fill="#c9b7a0" opacity="0.65" />
+  <path d="M958 350h438l-12 10H970Z" fill="#303943" opacity="0.88" />
+  <g stroke="#484b4e" stroke-width="1" opacity="0.5">
+    <path d="M958 336h438M958 343h438" />
+  </g>
+
+  <!-- Terrace deck lanterns -->
+  <g>
+    <circle cx="760" cy="576" r="30" fill="url(#lanternGlow)" />
+    <rect x="757" y="570" width="6" height="13" rx="1.5" fill="#ffe0a6" />
+    <rect x="756" y="583" width="8" height="9" fill="#2d2019" />
+    <circle cx="824" cy="574" r="26" fill="url(#lanternGlow)" />
+    <rect x="821" y="568" width="6" height="13" rx="1.5" fill="#ffe0a6" />
+    <rect x="820" y="581" width="8" height="9" fill="#2d2019" />
+    <circle cx="896" cy="571" r="24" fill="url(#lanternGlow)" />
+    <rect x="893" y="565" width="6" height="13" rx="1.5" fill="#ffe0a6" />
+    <rect x="892" y="578" width="8" height="8" fill="#2d2019" />
+  </g>
+
+  <!-- Plateau path lights right of the house -->
+  <g>
+    <circle cx="1410" cy="560" r="22" fill="url(#lanternGlow)" />
+    <rect x="1407" y="554" width="6" height="12" rx="1.5" fill="#ffe0a6" />
+    <path d="M1406 566h8l3 20h-14Z" fill="#2a1f1b" />
+    <circle cx="1460" cy="582" r="18" fill="url(#lanternGlow)" />
+    <rect x="1457" y="577" width="6" height="11" rx="1.5" fill="#ffe0a6" />
+    <path d="M1456 588h8l3 17h-14Z" fill="#2a1f1b" />
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- Vegetation and foreground                                        -->
+  <!-- ================================================================ -->
+  <!-- Low coastal shrubs -->
+  <g fill="#24343d">
+    <ellipse cx="1420" cy="620" rx="34" ry="20" />
+    <ellipse cx="1470" cy="632" rx="44" ry="25" />
+    <ellipse cx="1524" cy="618" rx="36" ry="22" />
+    <ellipse cx="1392" cy="650" rx="24" ry="16" />
+    <ellipse cx="1566" cy="650" rx="34" ry="20" />
+  </g>
+  <g fill="#38505a" opacity="0.85">
+    <ellipse cx="1412" cy="612" rx="18" ry="11" />
+    <ellipse cx="1466" cy="622" rx="24" ry="14" />
+    <ellipse cx="1520" cy="608" rx="19" ry="12" />
+  </g>
+  <!-- Wind-shaped tree at far right -->
+  <g fill="#122334">
+    <path d="M1516 600c-4-38 4-78 22-116 10 26 20 48 42 64 16 12 20 26 16 42-14-10-28-20-42-36 2 16 8 30 16 42Z" />
+    <path d="M1530 598c0-24 8-50 24-74 2 26 10 46 28 58 8 6 12 14 12 22-14-8-28-18-40-32 0 12 2 24 6 34Z" opacity="0.72" />
+  </g>
+  <g fill="#1d303c">
+    <ellipse cx="1558" cy="668" rx="48" ry="28" />
+    <ellipse cx="1496" cy="682" rx="38" ry="22" />
+    <ellipse cx="1362" cy="686" rx="34" ry="18" />
+  </g>
+
+  <!-- Drifting mist bands at the cliff base -->
+  <g filter="url(#blurSoft)">
+    <ellipse cx="610" cy="742" rx="360" ry="30" fill="url(#fogBand)" opacity="0.7" />
+    <ellipse cx="980" cy="782" rx="420" ry="34" fill="url(#fogBand)" opacity="0.5" />
+    <ellipse cx="420" cy="802" rx="380" ry="28" fill="url(#fogBand)" opacity="0.42" />
+  </g>
+
+  <!-- Foreground framing shades: keep copy legible on the left and settle the bottom -->
+  <rect width="1600" height="1000" fill="url(#leftShade)" />
+  <rect y="700" width="1600" height="300" fill="url(#bottomShade)" />
+  <rect x="0" y="0" width="1600" height="86" fill="#050c18" opacity="0.3" />
+</svg>

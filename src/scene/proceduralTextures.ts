@@ -1,6 +1,6 @@
-/**
- * Procedural canvas textures for the Index Desk: oak, walnut, the warm studio
- * wall, the brass maker's plate and printed catalogue slips. No image assets.
+/** Procedural canvas textures for the File Cabinet: warm painted timber, dark
+ * slate floor tiles, brass/steel brushed finishes and contact shadows. No
+ * image assets.
  */
 import * as THREE from 'three';
 import { mulberry32 } from './rng';
@@ -114,45 +114,7 @@ export function hexAlpha(hex: string, alpha: number): string {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
-/** Warm paper-studio wall with a soft window glow at upper left. */
-export function makeWallCanvas(): HTMLCanvasElement {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 640;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return canvas;
-  const base = ctx.createLinearGradient(0, 0, 0, 640);
-  base.addColorStop(0, '#f2e8d5');
-  base.addColorStop(0.55, '#e9dcc6');
-  base.addColorStop(1, '#dccbb0');
-  ctx.fillStyle = base;
-  ctx.fillRect(0, 0, 1024, 640);
-
-  const glow = ctx.createRadialGradient(280, 160, 20, 280, 160, 560);
-  glow.addColorStop(0, 'rgba(255,248,232,0.72)');
-  glow.addColorStop(0.5, 'rgba(255,244,222,0.24)');
-  glow.addColorStop(1, 'rgba(255,244,222,0)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, 1024, 640);
-
-  const shade = ctx.createLinearGradient(620, 0, 1024, 640);
-  shade.addColorStop(0, 'rgba(92,70,46,0)');
-  shade.addColorStop(1, 'rgba(92,70,46,0.22)');
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, 1024, 640);
-
-  // Paper tooth.
-  const rnd = mulberry32(4412);
-  for (let i = 0; i < 5000; i++) {
-    const x = rnd() * 1024;
-    const y = rnd() * 640;
-    ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,250,238,0.05)' : 'rgba(70,50,30,0.045)';
-    ctx.fillRect(x, y, 1 + rnd() * 2, 1 + rnd() * 2);
-  }
-  return canvas;
-}
-
-/** Round, soft contact shadow blob (used under the plinth and props). */
+/** Round, soft contact shadow blob (used under the cabinet and drawer). */
 export function makeContactCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
@@ -160,121 +122,145 @@ export function makeContactCanvas(): HTMLCanvasElement {
   const ctx = canvas.getContext('2d');
   if (!ctx) return canvas;
   const grad = ctx.createRadialGradient(128, 128, 4, 128, 128, 124);
-  grad.addColorStop(0, 'rgba(24,14,6,0.72)');
-  grad.addColorStop(0.45, 'rgba(24,14,6,0.34)');
-  grad.addColorStop(0.8, 'rgba(24,14,6,0.08)');
-  grad.addColorStop(1, 'rgba(24,14,6,0)');
+  grad.addColorStop(0, 'rgba(6,5,4,0.78)');
+  grad.addColorStop(0.45, 'rgba(6,5,4,0.4)');
+  grad.addColorStop(0.8, 'rgba(6,5,4,0.1)');
+  grad.addColorStop(1, 'rgba(6,5,4,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
   return canvas;
 }
 
-/** Engraved brass maker's plate for the plinth front. */
-export function makeMakerPlateCanvas(): HTMLCanvasElement {
+/** Warm cream paint with faint brush drag and tiny tooth marks. */
+export function makePaintedCanvas(base: string, light: string, dark: string, seed: number): HTMLCanvasElement {
+  const size = 512;
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 152;
+  canvas.width = size;
+  canvas.height = size;
   const ctx = canvas.getContext('2d');
   if (!ctx) return canvas;
-  const bg = ctx.createLinearGradient(0, 0, 1024, 152);
-  bg.addColorStop(0, '#d9b46e');
-  bg.addColorStop(0.35, '#b58a48');
-  bg.addColorStop(0.62, '#caa15f');
-  bg.addColorStop(1, '#8a652f');
-  ctx.fillStyle = bg;
-  roundRectPath(ctx, 2, 2, 1020, 148, 12);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(55,36,14,0.55)';
-  ctx.lineWidth = 3;
-  ctx.stroke();
-  roundRectPath(ctx, 14, 14, 996, 124, 7);
-  ctx.strokeStyle = 'rgba(55,36,14,0.35)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  ctx.fillStyle = 'rgba(38,24,10,0.82)';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = '600 40px "Geist Mono Variable", ui-monospace, monospace';
-  drawTracked(ctx, 'S. K. F. RAIS  ·  INDEX OF WORKS  ·  MMXXVI', 512, 79, 5.5);
-
-  // Corner screws.
-  for (const x of [38, 986]) {
-    const g = ctx.createRadialGradient(x - 3, 74, 1, x, 78, 13);
-    g.addColorStop(0, '#f4dca4');
-    g.addColorStop(0.7, '#a67c42');
-    g.addColorStop(1, '#5e431f');
-    ctx.fillStyle = g;
+  const rnd = mulberry32(seed);
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, size, size);
+  // Soft broad brush passes.
+  for (let i = 0; i < 26; i++) {
+    const y = rnd() * size;
+    const h = 14 + rnd() * 46;
+    const grad = ctx.createLinearGradient(0, y, 0, y + h);
+    const lightPass = rnd() > 0.45;
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.5, lightPass ? hexAlpha(light, 0.18) : hexAlpha(dark, 0.12));
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, y, size, h);
+  }
+  // Fine drag lines.
+  for (let i = 0; i < 180; i++) {
+    const y = rnd() * size;
+    const x = rnd() * size;
+    const len = 20 + rnd() * 120;
+    ctx.strokeStyle = rnd() > 0.5 ? hexAlpha(light, 0.12 + rnd() * 0.1) : hexAlpha(dark, 0.06 + rnd() * 0.06);
+    ctx.lineWidth = 0.6 + rnd() * 1.1;
     ctx.beginPath();
-    ctx.arc(x, 78, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(40,25,10,0.6)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x - 7, 74);
-    ctx.lineTo(x + 7, 82);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + len, y + (rnd() - 0.5) * 2.2);
     ctx.stroke();
+  }
+  for (let i = 0; i < 700; i++) {
+    ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,252,240,0.06)' : 'rgba(60,50,40,0.04)';
+    ctx.fillRect(rnd() * size, rnd() * size, 1 + rnd() * 2, 1 + rnd() * 1.5);
   }
   return canvas;
 }
 
-/** Printed catalogue slip used on the little stack on the desk. */
-export function makeSlipCanvas(): HTMLCanvasElement {
+/** Dark slate floor tiles in a 2 x 2 seamless tile on a 1024 canvas. */
+export function makeSlateCanvas(): HTMLCanvasElement {
+  const size = 1024;
+  const cell = size / 2;
   const canvas = document.createElement('canvas');
-  canvas.width = 720;
-  canvas.height = 480;
+  canvas.width = size;
+  canvas.height = size;
   const ctx = canvas.getContext('2d');
   if (!ctx) return canvas;
-  ctx.fillStyle = '#f8f1e3';
-  ctx.fillRect(0, 0, 720, 480);
-  const rnd = mulberry32(9901);
-  for (let i = 0; i < 260; i++) {
-    ctx.fillStyle = rnd() > 0.5 ? 'rgba(70,50,30,0.04)' : 'rgba(255,255,255,0.05)';
-    ctx.fillRect(rnd() * 720, rnd() * 480, 2 + rnd() * 3, 2 + rnd() * 3);
+  const rnd = mulberry32(8801);
+
+  // Grout.
+  ctx.fillStyle = '#16181a';
+  ctx.fillRect(0, 0, size, size);
+
+  const tones = ['#30343a', '#2a2f34', '#363b40', '#2d3338', '#3a3d3f', '#2b3036'];
+  for (let ty = 0; ty < 2; ty++) {
+    for (let tx = 0; tx < 2; tx++) {
+      const inset = 5;
+      const x = tx * cell + inset;
+      const y = ty * cell + inset;
+      const w = cell - inset * 2;
+      const h = cell - inset * 2;
+      const base = tones[(ty * 2 + tx) % tones.length] ?? '#30343a';
+      ctx.save();
+      roundRectPath(ctx, x, y, w, h, 4);
+      ctx.clip();
+
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, base);
+      grad.addColorStop(0.55, '#262b30');
+      grad.addColorStop(1, '#31363b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+
+      // Cloudy mineral mottling.
+      for (let i = 0; i < 26; i++) {
+        const cx = x + rnd() * w;
+        const cy = y + rnd() * h;
+        const r = 30 + rnd() * 130;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        const warm = rnd() > 0.72;
+        const tone = warm ? '128,110,92' : rnd() > 0.5 ? '168,178,186' : '12,14,16';
+        g.addColorStop(0, `rgba(${tone},${0.035 + rnd() * 0.05})`);
+        g.addColorStop(1, `rgba(${tone},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      }
+
+      // Slate cleaves: long, slightly wandering pale veins.
+      for (let i = 0; i < 5; i++) {
+        let px = x - 10 + rnd() * w * 0.5;
+        let py = y + rnd() * h;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        for (let s = 0; s < 7; s++) {
+          px += 24 + rnd() * 48;
+          py += (rnd() - 0.45) * 36;
+          ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = `rgba(190, 198, 202, ${0.035 + rnd() * 0.055})`;
+        ctx.lineWidth = 0.8 + rnd() * 1.6;
+        ctx.stroke();
+      }
+
+      // Fine grain speckle.
+      for (let i = 0; i < 900; i++) {
+        ctx.fillStyle = rnd() > 0.5 ? 'rgba(200,205,210,0.045)' : 'rgba(0,0,0,0.07)';
+        ctx.fillRect(x + rnd() * w, y + rnd() * h, 1 + rnd() * 2, 1 + rnd() * 1.4);
+      }
+
+      // Soft bevel highlight along the top-left edge and shade bottom-right.
+      const bevel = ctx.createLinearGradient(x, y, x + w, y + h);
+      bevel.addColorStop(0, 'rgba(255,255,255,0.07)');
+      bevel.addColorStop(0.08, 'rgba(255,255,255,0)');
+      bevel.addColorStop(0.9, 'rgba(0,0,0,0)');
+      bevel.addColorStop(1, 'rgba(0,0,0,0.22)');
+      ctx.fillStyle = bevel;
+      ctx.fillRect(x, y, w, h);
+      ctx.restore();
+    }
   }
-  ctx.strokeStyle = 'rgba(30,24,18,0.35)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(26, 26, 668, 428);
-  ctx.fillStyle = '#8b2b20';
-  ctx.font = '700 24px "Geist Mono Variable", ui-monospace, monospace';
-  ctx.textBaseline = 'alphabetic';
-  drawTrackedLeft(ctx, 'CATALOGUE SLIP', 56, 84, 4);
-  ctx.fillStyle = 'rgba(30,24,18,0.88)';
-  ctx.font = '600 46px "Fraunces Variable", Georgia, serif';
-  ctx.fillText('Index of works', 54, 152);
-  ctx.fillStyle = 'rgba(30,24,18,0.5)';
-  ctx.font = '500 20px "Geist Mono Variable", ui-monospace, monospace';
-  drawTrackedLeft(ctx, 'AUTHOR', 56, 206, 2.4);
-  drawTrackedLeft(ctx, 'SUBJECT', 56, 284, 2.4);
-  drawTrackedLeft(ctx, 'LOCATION', 56, 362, 2.4);
-  drawTrackedLeft(ctx, 'RETURN BY', 420, 362, 2.4);
-  ctx.strokeStyle = 'rgba(30,24,18,0.28)';
-  ctx.lineWidth = 1.5;
-  for (const y of [224, 302, 380, 418]) {
-    ctx.beginPath();
-    ctx.moveTo(56, y);
-    ctx.lineTo(664, y);
-    ctx.stroke();
+
+  // Grout grain.
+  for (let i = 0; i < 500; i++) {
+    ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.12)';
+    ctx.fillRect(rnd() * size, rnd() * size, 1 + rnd() * 3, 1 + rnd() * 2);
   }
-  ctx.fillStyle = 'rgba(30,24,18,0.82)';
-  ctx.font = 'italic 500 30px "Fraunces Variable", Georgia, serif';
-  ctx.fillText('S. K. F. Rais — ten interactive websites', 56, 270);
-  ctx.font = 'italic 500 26px "Fraunces Variable", Georgia, serif';
-  ctx.fillText('The Index Desk', 420, 402);
-  // Oxblood "indexed" stamp.
-  ctx.save();
-  ctx.translate(566, 196);
-  ctx.rotate(-0.16);
-  ctx.strokeStyle = 'rgba(139,43,32,0.78)';
-  ctx.lineWidth = 5;
-  roundRectPath(ctx, -108, -32, 216, 64, 6);
-  ctx.stroke();
-  ctx.fillStyle = 'rgba(139,43,32,0.82)';
-  ctx.font = '700 27px "Geist Mono Variable", ui-monospace, monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  drawTracked(ctx, 'INDEXED', 0, 1, 4);
-  ctx.restore();
   return canvas;
 }
 
@@ -298,28 +284,6 @@ export function roundRectPath(
   ctx.lineTo(x, y + radius);
   ctx.quadraticCurveTo(x, y, x + radius, y);
   ctx.closePath();
-}
-
-/** Draw tracked (letter-spaced) text centred on x. */
-export function drawTracked(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  cx: number,
-  y: number,
-  tracking: number,
-): void {
-  const widths = [...text].map((ch) => ctx.measureText(ch).width);
-  const total = widths.reduce((sum, w) => sum + w, 0) + tracking * Math.max(0, text.length - 1);
-  let x = cx - total / 2;
-  const prevAlign = ctx.textAlign;
-  ctx.textAlign = 'left';
-  let i = 0;
-  for (const ch of text) {
-    ctx.fillText(ch, x, y);
-    x += (widths[i] ?? 0) + tracking;
-    i += 1;
-  }
-  ctx.textAlign = prevAlign;
 }
 
 /** Draw tracked text starting at x (left aligned). */

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A paper catalogue and interactive 3D index desk for ten portfolio sites by Sri Kusumo Fathoni Rais.",
+  "description": "A paper catalogue and interactive 3D filing cabinet for ten portfolio sites by Sri Kusumo Fathoni Rais.",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",

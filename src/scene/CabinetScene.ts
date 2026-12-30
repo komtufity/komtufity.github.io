@@ -1,46 +1,49 @@
 /**
- * IndexDeskScene — the single WebGL renderer and animation loop behind the hub's
- * hero. It owns the revolving card wheel, pointer drag/inertia, raycast picking,
- * camera framing, adaptive quality, reduced-motion behaviour, resize handling
- * and full GPU disposal. DOM UI never imports this module; it talks through
- * typed callbacks supplied by the app composition root.
+ * FileCabinetScene — the single WebGL renderer and animation loop behind the
+ * hub's hero. The cabinet's bottom drawer hangs open with ten tabbed folders
+ * standing in it; the active folder lifts out and presents itself, while the
+ * others stay filed. This module owns the folder animation, pointer drag /
+ * inertia, raycast picking, camera framing, reduced-motion on-demand rendering,
+ * resize handling, context-loss fallback and full GPU disposal. DOM UI never
+ * imports this module; it talks through typed callbacks supplied by the app
+ * composition root.
  */
 import * as THREE from 'three';
 import type { Project } from '../config/projects';
 import { wrapIndex } from '../config/projects';
 import type { QualitySettings } from '../core/quality';
 import { probeHardwareWebGL2, type GpuFailureReason } from '../core/gpu';
-import { createCards, type CardRig, type CardsBuild } from './deskCards';
-import { AXIS_Y, buildDeskWorld, type DeskWorld } from './deskWorld';
+import { createFolders, type FoldersBuild, type FolderRig } from './cabinetFolders';
+import { buildCabinetWorld, type CabinetWorld } from './cabinetWorld';
+import { FOLDER, FOLDER_PRESENT } from './cabinetLayout';
 import { clamp } from './rng';
 
 const CAMERA_FOV = 34;
-const CAMERA_TARGET = new THREE.Vector3(0.02, 1.62, 0.03);
-const FIT_HEIGHT = 4.44;
-const FIT_WIDTH = 4.25;
-const SPRING_STIFFNESS = 46;
-const SPRING_DAMPING = 12.4;
+const CAMERA_TARGET = new THREE.Vector3(0.02, 2.26, 0.25);
+const FIT_HEIGHT = 5.95;
+const FIT_WIDTH = 4.9;
+const CAMERA_OFFSET = { x: 0.58, y: 1.45 } as const;
 
-export interface DeskSceneCallbacks {
-  /** A different card came forward (drag, click on another card, or snap). */
+export interface CabinetCallbacks {
+  /** A different folder was chosen (drag, flick, or click on a filed folder's tab). */
   onSelect(index: number): void;
-  /** The reader clicked the front card to open its live site. */
+  /** The reader clicked the lifted folder or the open drawer front to visit the live site. */
   onActivate(index: number): void;
   /** The WebGL context was lost after a live start. */
   onFailure(reason: 'context-lost'): void;
 }
 
-export interface MountDeskOptions {
+export interface MountCabinetOptions {
   readonly container: HTMLElement;
   readonly projects: readonly Project[];
   readonly initialIndex: number;
   readonly quality: QualitySettings;
   readonly reducedMotion: boolean;
-  readonly callbacks: DeskSceneCallbacks;
+  readonly callbacks: CabinetCallbacks;
 }
 
-export type MountDeskResult =
-  | { readonly ok: true; readonly scene: IndexDeskScene }
+export type MountCabinetResult =
+  | { readonly ok: true; readonly scene: FileCabinetScene }
   | { readonly ok: false; readonly reason: GpuFailureReason | 'init-failed' | 'assets-failed'; readonly renderer: string };
 
 interface SceneStats {
@@ -52,10 +55,17 @@ interface SceneStats {
   geometries: number;
   pixels: [number, number];
   dpr: number;
-  wheelPosition: number;
   activeIndex: number;
+  /** The bottom drawer is pulled out (always 1; kept for the verification contract). */
+  open: number;
+  /** Presentation of the active folder, 0..1. */
+  lift: number;
+  /** True when every folder is at rest. */
+  settled: boolean;
   context: 'webgl2';
 }
+
+type PickTarget = { readonly kind: 'folder'; readonly index: number } | { readonly kind: 'drawer' };
 
 /** Lose a context that was probed but never handed to a renderer. */
 function releaseProbedContext(gl: WebGL2RenderingContext): void {
@@ -66,22 +76,20 @@ function releaseProbedContext(gl: WebGL2RenderingContext): void {
   }
 }
 
-/** Shortest signed distance from card slot `from` to wheel position `p`, in card units. */
-function wrapDelta(from: number, p: number, count: number): number {
-  const raw = (from - p) % count;
-  const shifted = raw > count / 2 ? raw - count : raw < -count / 2 ? raw + count : raw;
-  return shifted;
+function smoothstep(t: number): number {
+  const x = clamp(t, 0, 1);
+  return x * x * (3 - 2 * x);
 }
 
-export async function mountIndexDesk(options: MountDeskOptions): Promise<MountDeskResult> {
+export async function mountFileCabinet(options: MountCabinetOptions): Promise<MountCabinetResult> {
   const probe = probeHardwareWebGL2();
   if (!probe.ok) {
     return { ok: false, reason: probe.reason, renderer: probe.renderer };
   }
 
-  let cards: CardsBuild;
+  let folders: FoldersBuild;
   try {
-    cards = await createCards(options.projects, options.quality, options.quality.maxAnisotropy);
+    folders = await createFolders(options.projects, options.quality);
   } catch {
     releaseProbedContext(probe.context);
     return { ok: false, reason: 'assets-failed', renderer: probe.renderer };
@@ -98,7 +106,7 @@ export async function mountIndexDesk(options: MountDeskOptions): Promise<MountDe
       failIfMajorPerformanceCaveat: true,
     });
   } catch (err) {
-    cards.dispose();
+    folders.dispose();
     releaseProbedContext(probe.context);
     return {
       ok: false,
@@ -108,10 +116,10 @@ export async function mountIndexDesk(options: MountDeskOptions): Promise<MountDe
   }
 
   try {
-    const scene = new IndexDeskScene(probe.canvas, renderer, probe.renderer, cards, options);
+    const scene = new FileCabinetScene(probe.canvas, renderer, probe.renderer, folders, options);
     return { ok: true, scene };
   } catch (err) {
-    cards.dispose();
+    folders.dispose();
     try {
       renderer.dispose();
     } catch {
@@ -126,18 +134,18 @@ export async function mountIndexDesk(options: MountDeskOptions): Promise<MountDe
   }
 }
 
-export class IndexDeskScene {
+export class FileCabinetScene {
   private readonly container: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
   private readonly renderer: THREE.WebGLRenderer;
   private readonly rendererString: string;
   private readonly scene: THREE.Scene;
   private readonly camera: THREE.PerspectiveCamera;
-  private readonly world: DeskWorld;
-  private readonly cards: CardsBuild;
-  private readonly options: MountDeskOptions;
+  private readonly world: CabinetWorld;
+  private readonly folders: FoldersBuild;
+  private readonly pickTargets: readonly THREE.Object3D[];
+  private readonly options: MountCabinetOptions;
   private readonly count: number;
-  private readonly hitList: THREE.Object3D[];
   private readonly raycaster = new THREE.Raycaster();
   private readonly ndc = new THREE.Vector2();
 
@@ -147,9 +155,6 @@ export class IndexDeskScene {
   private readonly statsHost: Record<string, unknown>;
 
   private activeIndex: number;
-  private P: number;
-  private targetP: number;
-  private velocity = 0;
   private elapsed = 0;
   private pointerX = 0;
   private pointerY = 0;
@@ -161,14 +166,14 @@ export class IndexDeskScene {
   private pointerId: number | null = null;
   private dragStartX = 0;
   private dragStartY = 0;
-  private dragStartTargetP = 0;
+  private dragStartPosition = 0;
+  private dragPosition = 0;
   private dragMoved = false;
   private downTime = 0;
   private lastMoveTime = 0;
-  private lastMoveP = 0;
+  private lastMovePosition = 0;
   private flickVelocity = 0;
-  private hoverIndex = -1;
-
+  private hovering = false;
 
   private reducedMotion: boolean;
   private inView = true;
@@ -191,20 +196,18 @@ export class IndexDeskScene {
     canvas: HTMLCanvasElement,
     renderer: THREE.WebGLRenderer,
     rendererString: string,
-    cards: CardsBuild,
-    options: MountDeskOptions,
+    folders: FoldersBuild,
+    options: MountCabinetOptions,
   ) {
     this.canvas = canvas;
     this.renderer = renderer;
     this.rendererString = rendererString;
-    this.cards = cards;
+    this.folders = folders;
     this.options = options;
     this.container = options.container;
     this.count = options.projects.length;
     this.reducedMotion = options.reducedMotion;
     this.activeIndex = wrapIndex(options.initialIndex, Math.max(1, this.count));
-    this.P = this.activeIndex;
-    this.targetP = this.activeIndex;
 
     // Renderer configuration — one renderer, one loop.
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -213,7 +216,7 @@ export class IndexDeskScene {
     this.renderer.shadowMap.enabled = options.quality.shadows;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.debug.checkShaderErrors = true;
-    this.renderer.setClearColor(0xe7dac4, 1);
+    this.renderer.setClearColor(0x1b1816, 1);
 
     this.canvas.className = 'desk__canvas';
     this.canvas.setAttribute('aria-hidden', 'true');
@@ -226,14 +229,12 @@ export class IndexDeskScene {
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(CAMERA_FOV, 1, 0.1, 60);
-    this.world = buildDeskWorld(this.scene, this.renderer, options.quality);
-    this.cards.wheelGroup.position.set(0, AXIS_Y, 0);
-    this.scene.add(this.cards.wheelGroup);
-    this.hitList = this.cards.cards.flatMap((card) => [...card.hitMeshes]);
+    this.world = buildCabinetWorld(this.scene, this.renderer, options.quality);
+    this.scene.add(this.folders.group);
+    this.pickTargets = [...this.folders.allHits, ...this.world.openDrawerHits];
 
-    // Initial card state: the active card is already lifted out.
-    const activeRig = this.cards.cards[this.activeIndex];
-    if (activeRig) activeRig.lift = 1;
+    // The active folder is already lifted out and presented.
+    this.snapFolders();
 
     // Debug stats (used by the local verification script; read-only).
     this.stats = {
@@ -245,8 +246,10 @@ export class IndexDeskScene {
       geometries: 0,
       pixels: [0, 0],
       dpr: 1,
-      wheelPosition: this.P,
       activeIndex: this.activeIndex,
+      open: 1,
+      lift: 1,
+      settled: true,
       context: 'webgl2',
     };
     this.statsHost = window as unknown as Record<string, unknown>;
@@ -304,26 +307,11 @@ export class IndexDeskScene {
       this.activeIndex = idx;
       return;
     }
-    if (idx === this.activeIndex && Math.abs(this.targetP - Math.round(this.targetP)) < 1e-6) {
-      const nearest = wrapIndex(Math.round(this.targetP), this.count);
-      if (nearest === idx) return;
-    }
+    if (idx === this.activeIndex && !immediate) return;
     this.activeIndex = idx;
-    const base = Math.round(this.targetP);
-    const baseIndex = wrapIndex(base, this.count);
-    let delta = idx - baseIndex;
-    if (delta > this.count / 2) delta -= this.count;
-    if (delta < -this.count / 2) delta += this.count;
-    const nextTarget = base + delta;
-    this.targetP = nextTarget;
-    this.velocity = 0;
-    if (immediate || this.reducedMotion) {
-      this.P = nextTarget;
-      this.velocity = 0;
-    }
     this.dirty = true;
-    if (this.reducedMotion) {
-      this.snapLifts();
+    if (immediate || this.reducedMotion) {
+      this.snapFolders();
       this.renderOnce();
     }
   }
@@ -332,16 +320,14 @@ export class IndexDeskScene {
     if (this.reducedMotion === reduced) return;
     this.reducedMotion = reduced;
     if (reduced && !this.dragging) {
-      this.P = this.targetP;
-      this.velocity = 0;
-      this.snapLifts();
       this.pointerX = 0;
       this.pointerY = 0;
       this.pointerTargetX = 0;
       this.pointerTargetY = 0;
+      this.snapFolders();
+      this.renderOnce();
     }
     this.dirty = true;
-    this.renderOnce();
   }
 
   dispose(): void {
@@ -357,8 +343,8 @@ export class IndexDeskScene {
     this.canvas.removeEventListener('pointerup', this.onPointerUp);
     this.canvas.removeEventListener('pointercancel', this.onPointerUp);
     this.canvas.removeEventListener('pointerleave', this.onPointerLeave);
-    this.scene.remove(this.cards.wheelGroup);
-    this.cards.dispose();
+    this.scene.remove(this.folders.group);
+    this.folders.dispose();
     this.world.dispose();
     this.renderer.setAnimationLoop(null);
     try {
@@ -397,8 +383,8 @@ export class IndexDeskScene {
   private positionCamera(): void {
     const dist = this.baseDistance;
     this.camera.position.set(
-      CAMERA_TARGET.x + 0.72 + this.pointerX * 0.24,
-      CAMERA_TARGET.y + 0.76 + this.pointerY * 0.11,
+      CAMERA_TARGET.x + CAMERA_OFFSET.x + this.pointerX * 0.26,
+      CAMERA_TARGET.y + CAMERA_OFFSET.y + this.pointerY * 0.11,
       CAMERA_TARGET.z + dist,
     );
     this.camera.lookAt(CAMERA_TARGET);
@@ -440,27 +426,59 @@ export class IndexDeskScene {
 
   // ---------------------------------------------------------------- Frame loop
 
-  private snapLifts(): void {
-    const count = Math.max(1, this.count);
-    for (const card of this.cards.cards) {
-      const desired = card.index === this.activeIndex && Math.abs(wrapDelta(card.index, this.P, count)) < 0.32 ? 1 : 0;
-      card.lift = desired;
-      this.applyCardTransform(card, 0);
+  /** Snap every folder to its target state (initial paint, reduced motion). */
+  private snapFolders(): void {
+    for (const folder of this.folders.folders) {
+      folder.lift = folder.index === this.activeIndex ? 1 : 0;
+      this.applyFolder(folder, 0);
     }
   }
 
-  private applyCardTransform(card: CardRig, bob: number): void {
-    const lift = card.lift;
-    const restX = card.slot.position.x;
-    // Presentation: the selected card slides along the spindle to centre and is
-    // drawn right out toward the reader, clearing every other card on the wheel.
-    card.pivot.position.x = -restX * lift;
-    card.pivot.position.y = lift * 0.085 + bob;
-    card.pivot.position.z = lift * 1.42;
-    card.pivot.rotation.x = lift * 0.03 - lift * this.pointerY * 0.02;
-    card.pivot.rotation.y = -lift * this.pointerX * 0.05;
-    const scale = 1 + lift * 0.07;
-    card.pivot.scale.setScalar(scale);
+  /**
+   * Pose a folder from its `lift`: 0 = filed at its slot in the drawer,
+   * 1 = lifted out and presented in front. The folder rises above the drawer
+   * front before travelling forward, with a small arc over the other tabs.
+   */
+  private applyFolder(folder: FolderRig, bob: number): void {
+    const p = clamp(folder.lift, 0, 1);
+    const rise = smoothstep(clamp(p / 0.55, 0, 1));
+    const travel = smoothstep(clamp((p - 0.28) / 0.72, 0, 1));
+    const dockY = FOLDER.originY;
+    const x = FOLDER_PRESENT.x * travel;
+    const y = dockY + (FOLDER_PRESENT.y - dockY) * rise + Math.sin(Math.PI * travel) * 0.12 + bob;
+    const z = folder.z + (FOLDER_PRESENT.z - folder.z) * travel;
+    const scale = 1 + (FOLDER_PRESENT.scale - 1) * travel;
+
+    folder.group.position.set(x, y, z);
+    folder.group.rotation.set(
+      FOLDER_PRESENT.tiltX * travel - this.pointerY * 0.016 * travel,
+      FOLDER_PRESENT.turnY * travel - this.pointerX * 0.05 * travel,
+      0,
+    );
+    folder.group.scale.setScalar(scale);
+
+    // The tall stepped tab relaxes to a standard tab as the folder is lifted,
+    // and slides to a consistent spot along the top edge clear of drawer labels.
+    const extra = folder.extra * (1 - travel);
+    const tabX = folder.tabX + (FOLDER_PRESENT.tabX - folder.tabX) * travel;
+    folder.tab.position.x = tabX;
+    folder.tabLabel.position.x = tabX;
+    folder.tab.scale.y = (FOLDER.tabH + extra) / FOLDER.tabH;
+    folder.tab.position.y = FOLDER.tabY + extra / 2;
+    folder.tabLabel.position.y =
+      FOLDER.tabY + FOLDER.tabH / 2 - 0.012 - FOLDER.labelH / 2 + extra;
+  }
+
+  private computeSettled(): boolean {
+    for (const folder of this.folders.folders) {
+      const isActive = folder.index === this.activeIndex;
+      if (isActive) {
+        if (folder.lift < 0.997) return false;
+      } else if (folder.lift > 0.003) {
+        return false;
+      }
+    }
+    return true;
   }
 
   private tick(timeMs: number): void {
@@ -489,57 +507,36 @@ export class IndexDeskScene {
       this.pointerX += (this.pointerTargetX - this.pointerX) * pointerLambda;
       this.pointerY += (this.pointerTargetY - this.pointerY) * pointerLambda;
     }
-
     this.elapsed += this.reducedMotion ? 0 : delta;
 
-    // Wheel spring (or direct follow while dragging).
-    if (this.reducedMotion) {
-      this.P = this.targetP;
-      this.velocity = 0;
-    } else if (!this.dragging) {
-      // Sub-step the spring for stability at low frame rates.
-      const steps = Math.max(1, Math.ceil(delta / 0.02));
-      const h = delta / steps;
-      for (let i = 0; i < steps; i++) {
-        const accel = (this.targetP - this.P) * SPRING_STIFFNESS - this.velocity * SPRING_DAMPING;
-        this.velocity += accel * h;
-        this.P += this.velocity * h;
-      }
-      if (Math.abs(this.targetP - this.P) < 0.0006 && Math.abs(this.velocity) < 0.002) {
-        this.P = this.targetP;
-        this.velocity = 0;
-      }
-    } else {
-      this.P = this.targetP;
-      this.velocity = 0;
-    }
-
-    const count = Math.max(1, this.count);
-    const step = this.cards.step;
-    this.cards.wheelGroup.rotation.x = this.P * step;
-    this.world.setMechanism(this.P * step, step);
-    this.world.update(this.elapsed, !this.reducedMotion);
-
-    // Lift the active card when it is close to the front; ease the others home.
-    let liftsMoving = false;
-    for (const card of this.cards.cards) {
-      const atFront = Math.abs(wrapDelta(card.index, this.P, count)) < 0.32;
-      const desired = card.index === this.activeIndex && atFront ? 1 : 0;
+    // Folders: the chosen folder rises out of the drawer and presents itself;
+    // the previous one slides back down into its slot.
+    let settled = true;
+    for (const folder of this.folders.folders) {
+      const isActive = folder.index === this.activeIndex;
       if (this.reducedMotion) {
-        card.lift = desired;
+        folder.lift = isActive ? 1 : 0;
       } else {
-        const prev = card.lift;
-        const lambda = desired > prev ? 5.6 : 8.6;
-        card.lift = prev + (desired - prev) * (1 - Math.exp(-lambda * delta));
-        if (Math.abs(desired - card.lift) < 0.002) card.lift = desired;
-        if (card.lift !== desired) liftsMoving = true;
+        const desired = isActive ? 1 : 0;
+        const lambda = desired > folder.lift ? 5.2 : 7.4;
+        folder.lift += (desired - folder.lift) * (1 - Math.exp(-lambda * delta));
+        if (Math.abs(desired - folder.lift) < 0.004) folder.lift = desired;
       }
-      const bob = this.reducedMotion ? 0 : Math.sin(this.elapsed * 0.9) * 0.012 * card.lift;
-      this.applyCardTransform(card, bob);
+      const travel = smoothstep(clamp((folder.lift - 0.28) / 0.72, 0, 1));
+      const bob = this.reducedMotion ? 0 : Math.sin(this.elapsed * 0.9) * 0.011 * travel;
+      this.applyFolder(folder, bob);
+
+      if (isActive) {
+        if (folder.lift < 0.997) settled = false;
+      } else if (folder.lift > 0.003) {
+        settled = false;
+      }
     }
 
-    const springSettled = Math.abs(this.targetP - this.P) < 0.0006 && Math.abs(this.velocity) < 0.002;
-    if (this.reducedMotion && !this.dirty && springSettled && !liftsMoving && !this.dragging) {
+    this.world.update(this.elapsed, !this.reducedMotion);
+    this.stats.settled = settled;
+
+    if (this.reducedMotion && !this.dirty && settled && !this.dragging) {
       // On-demand rendering: nothing changed under reduced motion.
       return;
     }
@@ -547,14 +544,20 @@ export class IndexDeskScene {
     this.positionCamera();
     this.renderer.render(this.scene, this.camera);
     this.dirty = false;
+    this.recordStats();
+  }
 
+  private recordStats(): void {
+    const active = this.folders.folders[this.activeIndex];
     this.stats.frames += 1;
     this.stats.triangles = this.renderer.info.render.triangles;
     this.stats.calls = this.renderer.info.render.calls;
     this.stats.textures = this.renderer.info.memory.textures;
     this.stats.geometries = this.renderer.info.memory.geometries;
-    this.stats.wheelPosition = Math.round(this.P * 1000) / 1000;
     this.stats.activeIndex = this.activeIndex;
+    this.stats.open = 1;
+    this.stats.lift = active ? Math.round(active.lift * 1000) / 1000 : 0;
+    this.stats.settled = this.computeSettled();
   }
 
   /** Render exactly one frame (used by reduced-motion state changes). */
@@ -563,13 +566,7 @@ export class IndexDeskScene {
     this.positionCamera();
     this.renderer.render(this.scene, this.camera);
     this.dirty = false;
-    this.stats.frames += 1;
-    this.stats.triangles = this.renderer.info.render.triangles;
-    this.stats.calls = this.renderer.info.render.calls;
-    this.stats.textures = this.renderer.info.memory.textures;
-    this.stats.geometries = this.renderer.info.memory.geometries;
-    this.stats.wheelPosition = Math.round(this.P * 1000) / 1000;
-    this.stats.activeIndex = this.activeIndex;
+    this.recordStats();
   }
 
   // ------------------------------------------------------------------ Pointer
@@ -584,16 +581,17 @@ export class IndexDeskScene {
     };
   }
 
-  private pickCard(clientX: number, clientY: number): number {
+  private pickTarget(clientX: number, clientY: number): PickTarget | null {
     const rect = this.canvas.getBoundingClientRect();
-    if (rect.width < 1 || rect.height < 1) return -1;
+    if (rect.width < 1 || rect.height < 1) return null;
     this.ndc.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     this.raycaster.setFromCamera(this.ndc, this.camera);
-    const hits = this.raycaster.intersectObjects(this.hitList, false);
+    const hits = this.raycaster.intersectObjects(this.pickTargets as THREE.Object3D[], false);
     const first = hits[0];
-    if (!first) return -1;
+    if (!first) return null;
+    if (first.object.userData.openDrawer === true) return { kind: 'drawer' };
     const idx = first.object.userData.cardIndex;
-    return typeof idx === 'number' ? idx : -1;
+    return typeof idx === 'number' ? { kind: 'folder', index: idx } : null;
   }
 
   private updateCursor(): void {
@@ -601,11 +599,7 @@ export class IndexDeskScene {
       this.canvas.style.cursor = 'grabbing';
       return;
     }
-    if (this.hoverIndex === this.activeIndex && this.hoverIndex >= 0) {
-      this.canvas.style.cursor = 'pointer';
-    } else {
-      this.canvas.style.cursor = 'grab';
-    }
+    this.canvas.style.cursor = this.hovering ? 'pointer' : 'grab';
   }
 
   private handlePointerDown(event: PointerEvent): void {
@@ -622,10 +616,11 @@ export class IndexDeskScene {
     this.dragMoved = false;
     this.dragStartX = event.clientX;
     this.dragStartY = event.clientY;
-    this.dragStartTargetP = this.targetP;
+    this.dragStartPosition = this.activeIndex;
+    this.dragPosition = this.activeIndex;
     this.downTime = event.timeStamp;
     this.lastMoveTime = event.timeStamp;
-    this.lastMoveP = this.targetP;
+    this.lastMovePosition = this.dragPosition;
     this.flickVelocity = 0;
     this.canvas.style.cursor = 'grabbing';
   }
@@ -642,30 +637,27 @@ export class IndexDeskScene {
       if (!this.dragMoved && Math.hypot(dx, dy) > 5) this.dragMoved = true;
       if (this.dragMoved) {
         const pixelsPerStep = Math.max(96, Math.min(local.width, 720) * 0.27);
-        const next = this.dragStartTargetP - dx / pixelsPerStep;
+        const next = this.dragStartPosition - dx / pixelsPerStep;
         const dt = Math.max(0.008, (event.timeStamp - this.lastMoveTime) / 1000);
-        const instantaneous = (next - this.lastMoveP) / dt;
+        const instantaneous = (next - this.lastMovePosition) / dt;
         this.flickVelocity = this.flickVelocity * 0.65 + instantaneous * 0.35;
         this.lastMoveTime = event.timeStamp;
-        this.lastMoveP = next;
-        this.targetP = next;
-        this.P = next;
-        this.velocity = 0;
+        this.lastMovePosition = next;
+        this.dragPosition = next;
         const nearest = wrapIndex(Math.round(next), Math.max(1, this.count));
         if (nearest !== this.activeIndex) {
           this.activeIndex = nearest;
           this.options.callbacks.onSelect(nearest);
         }
         this.dirty = true;
-        if (this.reducedMotion) this.renderOnce();
       }
       return;
     }
 
     // Hover detection only when not dragging; cheap raycast on move.
-    const hit = this.pickCard(event.clientX, event.clientY);
-    if (hit !== this.hoverIndex) {
-      this.hoverIndex = hit;
+    const next = this.pickTarget(event.clientX, event.clientY) !== null;
+    if (next !== this.hovering) {
+      this.hovering = next;
       this.updateCursor();
     }
   }
@@ -685,22 +677,26 @@ export class IndexDeskScene {
 
     if (event.type === 'pointercancel') {
       this.dragMoved = false;
-      this.hoverIndex = -1;
+      this.hovering = false;
       this.updateCursor();
       return;
     }
 
     if (!wasMoved && duration < 700) {
-      // A click: select the card under the cursor, or open the front card.
-      const hit = this.pickCard(event.clientX, event.clientY);
-      if (hit >= 0) {
-        const atFront = Math.abs(wrapDelta(hit, this.P, Math.max(1, this.count))) < 0.5;
-        if (hit === this.activeIndex && atFront) {
-          this.options.callbacks.onActivate(hit);
+      // A click: pick a filed folder to lift it, or open the live site when the
+      // lifted folder or the open drawer front was clicked.
+      const hit = this.pickTarget(event.clientX, event.clientY);
+      if (hit) {
+        if (hit.kind === 'drawer' || hit.index === this.activeIndex) {
+          this.options.callbacks.onActivate(this.activeIndex);
         } else {
-          this.activeIndex = hit;
-          this.setActive(hit, false);
-          this.options.callbacks.onSelect(hit);
+          this.activeIndex = hit.index;
+          this.dirty = true;
+          if (this.reducedMotion) {
+            this.snapFolders();
+            this.renderOnce();
+          }
+          this.options.callbacks.onSelect(hit.index);
         }
       }
       this.dragMoved = false;
@@ -709,14 +705,17 @@ export class IndexDeskScene {
     }
 
     this.dragMoved = false;
-    // Snap with a little flick inertia.
-    const predicted = this.P + clamp(this.flickVelocity * 0.095, -1.4, 1.4);
+    // Settle on the nearest folder, with a little flick inertia.
+    const predicted = this.dragPosition + clamp(this.flickVelocity * 0.095, -1.4, 1.4);
     const snapped = Math.round(predicted);
     this.flickVelocity = 0;
-    this.targetP = snapped;
     const nearest = wrapIndex(snapped, Math.max(1, this.count));
     if (nearest !== this.activeIndex) {
       this.activeIndex = nearest;
+      if (this.reducedMotion) {
+        this.snapFolders();
+        this.renderOnce();
+      }
       this.options.callbacks.onSelect(nearest);
     }
     this.dirty = true;
@@ -725,10 +724,9 @@ export class IndexDeskScene {
 
   private handlePointerLeave(): void {
     if (this.dragging) return;
-    this.hoverIndex = -1;
+    this.hovering = false;
     this.pointerTargetX = 0;
     this.pointerTargetY = 0;
     this.updateCursor();
   }
 }
-

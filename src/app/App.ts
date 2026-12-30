@@ -1,12 +1,12 @@
 /**
  * Composition root for the portfolio catalogue. Owns the selected project,
- * wires the UI modules to the Index Desk scene through typed callbacks, and
+ * wires the UI modules to the File Cabinet scene through typed callbacks, and
  * manages the scene's lifecycle (mount once, dispose on page hide).
  */
 import { PROJECTS, liveHref, wrapIndex } from '../config/projects';
 import type { Project } from '../config/projects';
 import { detectQuality } from '../core/quality';
-import { mountIndexDesk, type IndexDeskScene, type MountDeskResult } from '../scene/IndexDeskScene';
+import { mountFileCabinet, type FileCabinetScene, type MountCabinetResult } from '../scene/CabinetScene';
 import { createCatalogue } from '../ui/Catalogue';
 import { createColophon } from '../ui/Colophon';
 import { h } from '../ui/dom';
@@ -25,7 +25,7 @@ export function createApp(root: HTMLElement): AppHandle {
   root.dataset.project = PROJECTS[0]?.id ?? '';
 
   let active = 0;
-  let scene: IndexDeskScene | null = null;
+  let scene: FileCabinetScene | null = null;
   let disposed = false;
   let mountToken = 0;
 
@@ -95,7 +95,7 @@ export function createApp(root: HTMLElement): AppHandle {
     dialog.open(index, opener);
   }
 
-  // ---- Index Desk scene lifecycle -----------------------------------------
+  // ---- File Cabinet scene lifecycle --------------------------------------
   function showFallback(reason: string): void {
     root.dataset.stage = 'fallback';
     root.dataset.renderer = 'fallback';
@@ -116,9 +116,9 @@ export function createApp(root: HTMLElement): AppHandle {
     root.dataset.quality = quality.tier;
     hero.setDeskState('loading');
 
-    let result: MountDeskResult;
+    let result: MountCabinetResult;
     try {
-      result = await mountIndexDesk({
+      result = await mountFileCabinet({
         container: hero.deskHost,
         projects: PROJECTS,
         initialIndex: active,

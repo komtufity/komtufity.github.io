@@ -89,7 +89,7 @@ try {
     const app = document.getElementById('app');
     return { stage: app.dataset.stage, active: app.dataset.active, renderer: app.dataset.renderer || '', entries: document.querySelectorAll('.entry').length, links: [...document.querySelectorAll('.entry__actions a.text-link--strong')].map((a) => a.href), sw: document.documentElement.scrollWidth, iw: window.innerWidth, stats: window.__hubSceneStats ? { calls: window.__hubSceneStats.calls, tris: window.__hubSceneStats.triangles, frames: window.__hubSceneStats.frames } : null };
   })()`);
-  check('hub boots its live Index Desk at the domain root', hubStage === 'live' && hub.stage === 'live', JSON.stringify({ hubStage, stage: hub.stage }));
+  check('hub boots its live File Cabinet at the domain root', hubStage === 'live' && hub.stage === 'live', JSON.stringify({ hubStage, stage: hub.stage }));
   check('hub renderer is a hardware GPU', !/swiftshader|software|warp|llvmpipe/i.test(hub.renderer) && hub.renderer.length > 8, hub.renderer);
   check('hub shows the 10 entries and no horizontal overflow', hub.entries === 10 && hub.sw === hub.iw, JSON.stringify(hub));
   check('hub scene is drawing geometry', hub.stats && hub.stats.calls > 10 && hub.stats.tris > 10000, JSON.stringify(hub.stats));

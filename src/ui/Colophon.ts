@@ -27,7 +27,7 @@ export function createColophon(): HTMLElement {
           h(
             'div',
             { class: 'colophon__lead' },
-            h('h2', { class: 'colophon__title', id: 'colophon-title' }, 'Ten sites, ', h('em', null, 'one desk,'), ' built by hand.'),
+            h('h2', { class: 'colophon__title', id: 'colophon-title' }, 'Ten sites, ', h('em', null, 'one cabinet,'), ' built by hand.'),
             h(
               'p',
               { class: 'colophon__copy' },
@@ -36,7 +36,7 @@ export function createColophon(): HTMLElement {
             h(
               'p',
               { class: 'colophon__copy' },
-              'The Index Desk is drawn live in your browser with Three.js — oak, brass and ten printed cards, all procedural. The catalogue is set in Fraunces, Instrument Sans and Geist Mono, and is hosted as a static site on GitHub Pages.',
+              'The File Cabinet is drawn live in your browser with Three.js — painted timber, brass, ten tabbed folders and their printed covers, all procedural. The catalogue is set in Fraunces, Instrument Sans and Geist Mono, and is hosted as a static site on GitHub Pages.',
             ),
           ),
           h(

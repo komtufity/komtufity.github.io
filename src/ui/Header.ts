@@ -19,7 +19,7 @@ export function createHeader(): HTMLElement {
   const nav = h(
     'nav',
     { class: 'site-nav', 'aria-label': 'Primary' },
-    h('a', { class: 'site-nav__link', href: '#desk' }, 'The Index Desk'),
+    h('a', { class: 'site-nav__link', href: '#desk' }, 'The File Cabinet'),
     h('a', { class: 'site-nav__link', href: '#catalogue' }, 'Catalogue'),
     h('a', { class: 'site-nav__link', href: '#colophon' }, 'Colophon'),
     h(

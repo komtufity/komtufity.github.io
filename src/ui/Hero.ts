@@ -1,7 +1,7 @@
 /**
- * Hero + Index Desk shell. Owns the masthead copy, the active-project panel,
- * the numbered rail, keyboard controls and the static fallback plate. The 3D
- * scene mounts into `deskHost`; this module never imports Three.js.
+ * Hero + File Cabinet stage shell. Owns the masthead copy, the active-project
+ * panel, the numbered rail, keyboard controls and the static fallback plate.
+ * The 3D cabinet mounts into `deskHost`; this module never imports Three.js.
  */
 import type { Project } from '../config/projects';
 import { liveHref, wrapIndex } from '../config/projects';
@@ -27,15 +27,15 @@ export interface HeroView {
 
 const FALLBACK_NOTES: Record<string, string> = {
   software:
-    'Hardware acceleration is switched off in this browser, so the desk is shown as a printed plate. Every tab, preview and link still works.',
+    'Hardware acceleration is switched off in this browser, so the cabinet is shown as a printed plate. Every tab, preview and link still works.',
   unavailable:
-    'WebGL 2 is not available on this device, so the desk is shown as a printed plate. Every tab, preview and link still works.',
+    'WebGL 2 is not available on this device, so the cabinet is shown as a printed plate. Every tab, preview and link still works.',
   'init-failed':
-    'The 3D desk could not start on this device, so it is shown as a printed plate. Every tab, preview and link still works.',
+    'The 3D cabinet could not start on this device, so it is shown as a printed plate. Every tab, preview and link still works.',
   'assets-failed':
-    'The desk artwork could not be prepared in time, so it is shown as a printed plate. Every tab, preview and link still works.',
+    'The cabinet artwork could not be prepared in time, so it is shown as a printed plate. Every tab, preview and link still works.',
   'context-lost':
-    'The graphics context was lost, so the desk has switched to its printed plate. Every tab, preview and link still works.',
+    'The graphics context was lost, so the cabinet has switched to its printed plate. Every tab, preview and link still works.',
 };
 
 export function createHeroView(projects: readonly Project[], handlers: HeroHandlers): HeroView {
@@ -63,7 +63,7 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
     h(
       'p',
       { class: 'hero__lede' },
-      'Ten self-contained portfolio pieces — observatories, watches, lamps, reefs and meadows. Turn the index desk, pull a card, and step inside.',
+      'Ten self-contained portfolio pieces — observatories, watches, lamps, reefs and meadows. Pull open a drawer, take a folder, and step inside.',
     ),
   );
 
@@ -105,7 +105,7 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
     h('div', { class: 'current__actions' }, liveLink, previewBtn),
   );
 
-  // ---- Index Desk stage shell --------------------------------------------
+  // ---- File Cabinet stage shell ------------------------------------------
   const tabs: HTMLButtonElement[] = [];
   const rail = h('div', { class: 'desk__rail', role: 'group', 'aria-label': 'Choose a project by number' });
   projects.forEach((project, i) => {
@@ -138,14 +138,14 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
   );
   nextBtn.addEventListener('click', () => handlers.onStep(1));
 
-  const badgeText = h('span', { 'data-badge-text': true }, 'Setting the desk');
+  const badgeText = h('span', { 'data-badge-text': true }, 'Setting the cabinet');
   const badge = h('p', { class: 'desk__badge', 'data-badge': true }, h('span', { class: 'desk__dot', 'aria-hidden': 'true' }), badgeText);
 
   const loading = h(
     'div',
     { class: 'desk__loading', 'data-loading': true, 'aria-hidden': 'true' },
     h('span', { class: 'desk__spinner' }),
-    h('span', null, 'Setting the type & turning the drum…'),
+    h('span', null, 'Setting the type & filing the folders…'),
   );
 
   const fallbackImg = h('img', {
@@ -191,9 +191,9 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
       'data-viewport': true,
       tabindex: 0,
       role: 'group',
-      'aria-roledescription': 'carousel',
+      'aria-roledescription': 'file cabinet',
       'aria-label':
-        'The Index Desk: a revolving card index of ten projects. Drag the drum or use the left and right arrow keys to turn it. Press Enter to open the front card.',
+        'The File Cabinet: ten numbered folders in an open drawer, one for each project. Drag, click a folder, or use the left and right arrow keys to browse. Press Enter to open the selected folder.',
     },
     deskHost,
     loading,
@@ -229,7 +229,7 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
     h(
       'div',
       { class: 'desk__head' },
-      h('div', { class: 'desk__heading' }, h('span', { class: 'desk__plate mono' }, 'Plate I'), h('h2', { class: 'desk__title', id: 'desk-title' }, 'The Index Desk')),
+      h('div', { class: 'desk__heading' }, h('span', { class: 'desk__plate mono' }, 'Plate I'), h('h2', { class: 'desk__title', id: 'desk-title' }, 'The File Cabinet')),
       badge,
     ),
     h(
@@ -239,9 +239,9 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
       h(
         'figcaption',
         { class: 'desk__caption' },
-        h('span', null, h('b', null, 'Drag'), ' the drum to turn the cards'),
+        h('span', null, h('b', null, 'Drag'), ' across the folders to browse'),
         h('span', { class: 'desk__caption-sep', 'aria-hidden': 'true' }, '·'),
-        h('span', null, h('b', null, 'Click'), ' the front card to open its site'),
+        h('span', null, h('b', null, 'Click'), ' the lifted folder to visit its site'),
       ),
     ),
     h('div', { class: 'desk__controls' }, prevBtn, rail, nextBtn),
@@ -278,7 +278,7 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
   const setDeskState = (state: DeskState, fallbackNoteText?: string): void => {
     desk.dataset.stage = state;
     if (state === 'loading') {
-      badgeText.textContent = 'Setting the desk';
+      badgeText.textContent = 'Setting the cabinet';
       loading.hidden = false;
       fallback.hidden = true;
     } else if (state === 'live') {
@@ -297,5 +297,5 @@ export function createHeroView(projects: readonly Project[], handlers: HeroHandl
 }
 
 export function fallbackNoteFor(reason: string): string {
-  return FALLBACK_NOTES[reason] ?? FALLBACK_NOTES['init-failed'] ?? 'The 3D desk is unavailable, so it is shown as a printed plate.';
+  return FALLBACK_NOTES[reason] ?? FALLBACK_NOTES['init-failed'] ?? 'The 3D cabinet is unavailable, so it is shown as a printed plate.';
 }

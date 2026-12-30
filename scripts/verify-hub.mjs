@@ -6,7 +6,8 @@
 //   node scripts/verify-hub.mjs [--shots]
 //
 // Checks: live 3D stage + renderer, content counts, selection via tabs / arrows /
-// keyboard / drag / direct card click, live-link activation, preview sheet flows
+// keyboard / drag / filed-folder click / open folder + drawer click, live-link
+// activation, preview sheet flows
 // (open, next, thumbnails, Escape, backdrop, focus return), reduced motion,
 // WebGL-unavailable fallback, and mobile layout at 390 px and 320 px.
 import path from 'node:path';
@@ -86,7 +87,7 @@ const appState = (page) =>
     return {
       stage: app.dataset.stage || '', active: app.dataset.active || '', project: app.dataset.project || '',
       title: document.querySelector('[data-current-title]')?.textContent || '',
-      stats: s ? { frames: s.frames, fps: s.fps, wheelPosition: s.wheelPosition, activeIndex: s.activeIndex, triangles: s.triangles, calls: s.calls, pixels: s.pixels, dpr: s.dpr } : null,
+      stats: s ? { frames: s.frames, fps: s.fps, settled: s.settled, open: s.open, lift: s.lift, activeIndex: s.activeIndex, triangles: s.triangles, calls: s.calls, pixels: s.pixels, dpr: s.dpr } : null,
       pressed: document.querySelector('.desk__tab[aria-pressed="true"]')?.textContent || '',
       calls: (window.__openCalls || []).slice(),
     };
@@ -94,8 +95,8 @@ const appState = (page) =>
 const scenePosition = async (page, expected, timeoutMs = 5000) => {
   try {
     await page.waitFor(
-      `(() => { const s = window.__hubSceneStats; if (!s) return false; const raw = s.wheelPosition; return Math.abs(((raw % 10) + 10) % 10 - ${expected}) < 0.06; })()`,
-      { timeoutMs, intervalMs: 100, label: `wheel position ${expected}` },
+      `(() => { const s = window.__hubSceneStats; return !!s && s.activeIndex === ${expected} && s.settled === true; })()`,
+      { timeoutMs, intervalMs: 100, label: `folder ${expected} settled` },
     );
     return true;
   } catch {
@@ -149,7 +150,7 @@ try {
   };
 
   // ------------------------------------------------------------ desktop page
-  section('Desktop 1440 x 900 — live Index Desk');
+  section('Desktop 1440 x 900 — live File Cabinet');
   const page = browser.page;
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: LINKS_INTERCEPT });
   await page.navigate(baseUrl);
@@ -172,6 +173,10 @@ try {
   check('WebGL canvas mounted behind the shell', liveInfo.canvas && liveInfo.w > 400 && liveInfo.h > 400, JSON.stringify(liveInfo));
   check('scene renders geometry every frame', liveInfo.frames > 10 && liveInfo.tris > 10000 && liveInfo.calls > 10 && liveInfo.fps >= 20, JSON.stringify(liveInfo));
   check('badge reads Live 3D, loading overlay hidden, fallback hidden', liveInfo.badge === 'Live 3D' && liveInfo.loadingHidden && liveInfo.fallbackHidden, JSON.stringify(liveInfo));
+  const firstStats = st.stats;
+  check('initial folder 01 is lifted out of the open drawer', firstStats && firstStats.settled === true && firstStats.open === 1 && firstStats.lift === 1, JSON.stringify(firstStats));
+  const stageCopy = await page.evaluate(`({ heading: document.querySelector('#desk-title')?.textContent || '', plate: document.querySelector('.desk__plate')?.textContent || '', label: document.querySelector('[data-viewport]')?.getAttribute('aria-label') || '', nav: [...document.querySelectorAll('.site-nav__link')].map((a) => a.textContent) })`);
+  check('stage is titled The File Cabinet with cabinet copy', stageCopy.heading === 'The File Cabinet' && stageCopy.plate === 'Plate I' && /File Cabinet/.test(stageCopy.label) && stageCopy.nav[0] === 'The File Cabinet', JSON.stringify(stageCopy));
   const f0 = liveInfo.frames;
   await sleep(700);
   check('frame counter keeps advancing', (await page.evaluate('window.__hubSceneStats.frames')) > f0 + 10);
@@ -196,7 +201,8 @@ try {
 
   section('Desktop — selection by rail, arrows and keyboard');
   await clickSelector(page, '[data-tab="2"]', 300);
-  check('rail tab 03 selects Atelier Lune', await scenePosition(page, 2) && eq(await (async () => { st = await appState(page); return [st.active, st.title, st.pressed]; })(), ['2', 'Atelier Lune', '03']), JSON.stringify(st));
+  check('rail tab 03 pulls folder 03 (Atelier Lune)', await scenePosition(page, 2) && eq(await (async () => { st = await appState(page); return [st.active, st.title, st.pressed]; })(), ['2', 'Atelier Lune', '03']), JSON.stringify(st));
+  check('rail tab 03 settles with its folder fully presented', st.stats && st.stats.settled && st.stats.open === 1 && st.stats.lift === 1, JSON.stringify(st.stats));
   check('catalogue entry 03 marked current with flag', await page.evaluate(`(() => { const e = document.querySelector('[data-entry="2"]'); return e.classList.contains('is-current') && !e.querySelector('.entry__flag').hidden && document.querySelectorAll('.entry.is-current').length === 1; })()`));
   const heroLink = await page.evaluate(`(() => { const a = document.querySelector('[data-live-link]'); return { href: a.getAttribute('href'), target: a.target, rel: a.rel }; })()`);
   check('hero live link follows selection', heroLink.href === './atelier-lune/' && heroLink.target === '_blank' && heroLink.rel === 'noopener noreferrer', JSON.stringify(heroLink));
@@ -212,48 +218,53 @@ try {
   await page.key('Home', { code: 'Home', windowsVirtualKeyCode: 36 });
   check('Home returns to 01 Astrarium', await scenePosition(page, 0) && (st = await appState(page)).active === '0' && st.title === 'Astrarium');
 
-  section('Desktop — drag, card click and open');
+  section('Desktop — drag, folder click and open');
   const vp = await rectOf(page, '[data-viewport]');
   await page.evaluate(`window.scrollTo({ top: 0, behavior: 'instant' })`);
   await sleep(350);
   const vpNow = await page.evaluate(`(() => { const r = document.querySelector('[data-viewport]').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, scrollY: window.scrollY }; })()`);
   const vx = (u) => vpNow.x + vpNow.w * u;
   const vy = (v) => vpNow.y + vpNow.h * v;
-  check('desk viewport sits in the right column at 1440 px', vp && vp.w > 520 && vp.x > 650, JSON.stringify(vp));
+  check('stage viewport sits in the right column at 1440 px', vp && vp.w > 520 && vp.x > 650, JSON.stringify(vp));
   check('page is at the top before pointer tests', vpNow.scrollY === 0, `scrollY=${vpNow.scrollY}`);
   await page.drag(vx(0.45), vy(0.55), vx(0.45) - 110, vy(0.55), 14);
   await sleep(250);
   st = await appState(page);
-  check('dragging left turns the drum to 02 Vesper', st.active === '1' && st.title === 'Vesper', JSON.stringify({ active: st.active, title: st.title }));
-  check('wheel springs to rest on card 02', await scenePosition(page, 1, 6000));
+  check('dragging left lifts folder 02 Vesper', st.active === '1' && st.title === 'Vesper', JSON.stringify({ active: st.active, title: st.title }));
+  check('folder 02 settles fully presented', await scenePosition(page, 1, 7000));
   const vpTop = async () => {
     await page.evaluate(`window.scrollTo({ top: 0, behavior: 'instant' })`);
     await sleep(320);
     return page.evaluate(`(() => { const r = document.querySelector('[data-viewport]').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, scrollY: window.scrollY }; })()`);
   };
   await clickSelector(page, '[data-tab="0"]', 300);
-  check('rail returns to 01', await scenePosition(page, 0, 6000) && (st = await appState(page)).active === '0');
+  check('rail returns to 01', await scenePosition(page, 0, 7000) && (st = await appState(page)).active === '0');
   let vr = await vpTop();
-  await page.mouseClick(vr.x + vr.w * 0.62, vr.y + vr.h * 0.26);
+  await page.mouseClick(vr.x + vr.w * 0.318, vr.y + vr.h * 0.565);
   await sleep(500);
   st = await appState(page);
-  check('clicking the peeking card behind selects 10 (no open)', st.active === '9' && st.calls.length === 0 && st.title === 'Rain Tree Meadow', JSON.stringify({ active: st.active, calls: st.calls.length, title: st.title, scrollY: vr.scrollY }));
+  check('clicking the 05 Lantern Quarter tab in the drawer lifts that folder (no open)', st.active === '4' && st.calls.length === 0 && st.title === 'Lantern Quarter', JSON.stringify({ active: st.active, calls: st.calls.length, title: st.title, scrollY: vr.scrollY }));
+  check('folder 05 settles fully presented', await scenePosition(page, 4, 7000));
   await clickSelector(page, '[data-tab="0"]', 300);
-  check('rail returns to 01 for activation', await scenePosition(page, 0, 6000));
+  check('rail returns to 01 for activation', await scenePosition(page, 0, 7000));
   vr = await vpTop();
   await sleep(300);
-  await page.mouseMove(vr.x + vr.w * 0.46, vr.y + vr.h * 0.31, 5);
+  await page.mouseMove(vr.x + vr.w * 0.46, vr.y + vr.h * 0.37, 5);
   await sleep(250);
-  check('hovering the front card shows a pointer cursor', (await page.evaluate(`document.querySelector('.desk__canvas').style.cursor`)) === 'pointer');
-  await page.mouseClick(vr.x + vr.w * 0.46, vr.y + vr.h * 0.31);
+  check('hovering the lifted folder shows a pointer cursor', (await page.evaluate(`document.querySelector('.desk__canvas').style.cursor`)) === 'pointer');
+  await page.mouseClick(vr.x + vr.w * 0.46, vr.y + vr.h * 0.37);
   await sleep(450);
   st = await appState(page);
-  check('clicking the front card requests ./astrarium/ in a new tab', st.calls.length === 1 && st.calls[0].href === './astrarium/' && st.calls[0].target === '_blank' && st.calls[0].rel.includes('noopener'), JSON.stringify(st.calls));
+  check('clicking the lifted folder requests ./astrarium/ in a new tab', st.calls.length === 1 && st.calls[0].href === './astrarium/' && st.calls[0].target === '_blank' && st.calls[0].rel.includes('noopener'), JSON.stringify(st.calls));
+  await page.mouseClick(vr.x + vr.w * 0.5, vr.y + vr.h * 0.82);
+  await sleep(450);
+  st = await appState(page);
+  check('clicking the open drawer front opens the current site too', st.calls.length === 2 && st.calls[1].href === './astrarium/' && st.calls[1].target === '_blank', JSON.stringify(st.calls));
   await page.evaluate(`document.querySelector('[data-viewport]').focus()`);
   await page.key('Enter', { code: 'Enter', windowsVirtualKeyCode: 13 });
   await sleep(250);
   st = await appState(page);
-  check('Enter on the viewport opens the current site', st.calls.length === 2 && st.calls[1].href === './astrarium/', JSON.stringify(st.calls));
+  check('Enter on the viewport opens the current site', st.calls.length === 3 && st.calls[2].href === './astrarium/', JSON.stringify(st.calls));
 
   section('Desktop — preview sheet dialog');
   await clickSelector(page, '[data-preview-btn]', 550);
@@ -286,7 +297,7 @@ try {
   await sleep(400);
   const afterBackdrop = await page.evaluate(`({ open: document.getElementById('preview-sheet').open, focusCat: document.activeElement?.getAttribute('data-preview'), htmlClass: document.documentElement.className })`);
   check('backdrop click closes sheet and restores focus to the catalogue button', !afterBackdrop.open && afterBackdrop.focusCat === '5' && afterBackdrop.htmlClass === '', JSON.stringify(afterBackdrop));
-  // Leave the desk showing card 02 for the hero screenshot narrative.
+  // Leave the cabinet showing folder 02 for the hero screenshot narrative.
   await clickSelector(page, '[data-tab="1"]', 300);
   await scenePosition(page, 1, 6000);
   await page.evaluate('window.scrollTo(0, 0)');
@@ -313,8 +324,8 @@ try {
   check('reduced motion detected, entrance reveals visible immediately', rmDs.reducedMotion === 'true' && !rmMisc.hasReveal && rmMisc.entryOpacity === '1', JSON.stringify({ ds: rmDs.reducedMotion, ...rmMisc }));
   check('scene renders on demand (no idle frames) and still starts live', rmDs.stage === 'live' && rmFrames > 0 && rmFrames === rmFrames2, `frames ${rmFrames} -> ${rmFrames2}`);
   await clickSelector(rm, '[data-tab="3"]', 500);
-  const rmAfter = await rm.evaluate(`({ active: document.getElementById('app').dataset.active, P: window.__hubSceneStats?.wheelPosition, ai: window.__hubSceneStats?.activeIndex, title: document.querySelector('[data-current-title]')?.textContent, frames: window.__hubSceneStats?.frames })`);
-  check('selection snaps instantly to 04 Meridian with one extra frame', rmAfter.active === '3' && rmAfter.P === 3 && rmAfter.ai === 3 && rmAfter.title === 'Meridian' && rmAfter.frames <= rmFrames + 2, JSON.stringify(rmAfter));
+  const rmAfter = await rm.evaluate(`({ active: document.getElementById('app').dataset.active, open: window.__hubSceneStats?.open, lift: window.__hubSceneStats?.lift, settled: window.__hubSceneStats?.settled, ai: window.__hubSceneStats?.activeIndex, title: document.querySelector('[data-current-title]')?.textContent, frames: window.__hubSceneStats?.frames })`);
+  check('selection snaps instantly to folder 04 Meridian with one extra frame', rmAfter.active === '3' && rmAfter.ai === 3 && rmAfter.open === 1 && rmAfter.lift === 1 && rmAfter.settled === true && rmAfter.title === 'Meridian' && rmAfter.frames <= rmFrames + 2, JSON.stringify(rmAfter));
   await sleep(700);
   const rmIdle = await rm.evaluate('window.__hubSceneStats?.frames');
   check('reduced-motion loop returns to rest', rmIdle === rmAfter.frames, `frames ${rmAfter.frames} -> ${rmIdle}`);
@@ -355,9 +366,9 @@ try {
     const tabs = [...document.querySelectorAll('.desk__tab')].map((t) => { const b = t.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(b.right), t: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height) }; });
     return { stage: app.dataset.stage, quality: app.dataset.quality, rm: app.dataset.reducedMotion, sw: document.documentElement.scrollWidth, iw: window.innerWidth, dpr: window.devicePixelRatio, px: window.__hubSceneStats?.pixels, tabs, viewport: r('[data-viewport]'), title: r('.hero__title'), current: r('.current'), navLinkDisplay: getComputedStyle(document.querySelector('.site-nav__link')).display, ctaDisplay: getComputedStyle(document.querySelector('.site-nav__cta')).display, brandSub: getComputedStyle(document.querySelector('.brand__sub')).display, heroTitleFont: getComputedStyle(document.querySelector('.hero__title')).fontSize };
   })()`);
-  check('mobile desk starts live at low quality', mInfo.stage === 'live' && mInfo.quality === 'low', JSON.stringify({ stage: mInfo.stage, quality: mInfo.quality }));
+  check('mobile cabinet starts live at low quality', mInfo.stage === 'live' && mInfo.quality === 'low', JSON.stringify({ stage: mInfo.stage, quality: mInfo.quality }));
   check('no horizontal overflow at 390 px', mInfo.sw === mInfo.iw && mInfo.iw === 390, `scrollWidth=${mInfo.sw} innerWidth=${mInfo.iw}`);
-  check('mobile hero, desk and current panel fit the viewport', mInfo.viewport && mInfo.viewport.l >= 0 && mInfo.viewport.r <= 390 && mInfo.title.r <= 390 && mInfo.current.r <= 390, JSON.stringify({ viewport: mInfo.viewport, title: mInfo.title, current: mInfo.current }));
+  check('mobile hero, stage and current panel fit the viewport', mInfo.viewport && mInfo.viewport.l >= 0 && mInfo.viewport.r <= 390 && mInfo.title.r <= 390 && mInfo.current.r <= 390, JSON.stringify({ viewport: mInfo.viewport, title: mInfo.title, current: mInfo.current }));
   check('ten tabs laid out as two rows of five, at least 44 px tall', mInfo.tabs.length === 10 && mInfo.tabs.every((t) => t.l >= 0 && t.r <= 390 && t.h >= 44) && mInfo.tabs.slice(0, 5).every((t) => t.t === mInfo.tabs[0].t) && mInfo.tabs.slice(5).every((t) => t.t === mInfo.tabs[5].t) && mInfo.tabs[5].t > mInfo.tabs[0].t, JSON.stringify(mInfo.tabs));
   check('header collapses nav links and brand subtitle on mobile', mInfo.navLinkDisplay === 'none' && mInfo.ctaDisplay !== 'none' && mInfo.brandSub === 'none', JSON.stringify({ navLinkDisplay: mInfo.navLinkDisplay, ctaDisplay: mInfo.ctaDisplay, brandSub: mInfo.brandSub }));
   await shot(mob, 'mobile-hero');
@@ -369,7 +380,7 @@ try {
   check('tapping tab 05 selects Lantern Quarter', await scenePosition(mob, 4, 6000) && await mob.evaluate(`document.getElementById('app').dataset.active === '4' && document.querySelector('[data-current-title]').textContent === 'Lantern Quarter'`));
   await mob.evaluate(`document.querySelector('[data-viewport]').scrollIntoView({ block: 'center', behavior: 'instant' })`);
   await sleep(500);
-  await shot(mob, 'mobile-desk');
+  await shot(mob, 'mobile-stage');
   const mvp = await mob.evaluate(`(() => { document.querySelector('.current').scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, -70); const r = document.querySelector('.current').getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom) }; })()`);
   await sleep(500);
   await shot(mob, 'mobile-current');

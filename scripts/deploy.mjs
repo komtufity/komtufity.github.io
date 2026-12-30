@@ -200,7 +200,7 @@ function repoExists() {
 
 if (!repoExists()) {
   log(`Creating public repository ${OWNER}/${REPO} …`);
-  gh(['repo', 'create', `${OWNER}/${REPO}`, '--public', '--description', 'Portfolio catalogue of Sri Kusumo Fathoni Rais: ten interactive websites on a revolving index desk.']);
+  gh(['repo', 'create', `${OWNER}/${REPO}`, '--public', '--description', 'Portfolio catalogue of Sri Kusumo Fathoni Rais: ten interactive websites filed in a painted cabinet.']);
 } else {
   log(`Repository ${OWNER}/${REPO} already exists.`);
 }

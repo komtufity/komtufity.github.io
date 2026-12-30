@@ -1,4 +1,4 @@
-/** Quality tiers for the Index Desk scene (no Three.js imports). */
+/** Quality tiers for the File Cabinet scene (no Three.js imports). */
 
 export type QualityTier = 'high' | 'medium' | 'low';
 

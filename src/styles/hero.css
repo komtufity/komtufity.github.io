@@ -1,4 +1,4 @@
-/* Hero masthead, active-project panel and the Index Desk stage shell. */
+/* Hero masthead, active-project panel and the File Cabinet stage shell. */
 .hero {
   position: relative;
   padding-top: clamp(30px, 4.4vw, 60px);
@@ -142,7 +142,7 @@
   margin-top: 22px;
 }
 
-/* --------------------------------------------------------------- Index Desk */
+/* --------------------------------------------------------------- File Cabinet */
 .desk__head {
   display: flex;
   align-items: flex-end;

@@ -28,7 +28,7 @@ export function createCatalogue(projects: readonly Project[], handlers: Catalogu
     );
     previewBtn.addEventListener('click', () => handlers.onPreview(i, previewBtn));
 
-    const flag = h('span', { class: 'entry__flag' }, 'On the desk');
+    const flag = h('span', { class: 'entry__flag' }, 'On the cabinet');
     flag.hidden = true;
     flags.push(flag);
 

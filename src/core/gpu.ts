@@ -1,5 +1,5 @@
 /**
- * Hardware-only WebGL2 gate for the Index Desk.
+ * Hardware-only WebGL2 gate for the File Cabinet.
  *
  * A live canvas is mounted only when a hardware-accelerated WebGL2 context is
  * available. Software rasterisers (SwiftShader, WARP, llvmpipe, ...) are

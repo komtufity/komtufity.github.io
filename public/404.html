@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2ebdd" />
+    <title>Not in the catalogue — Sri Kusumo Fathoni Rais</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        font-family: Georgia, 'Times New Roman', serif;
+        color: #1e1a15;
+        background:
+          radial-gradient(900px 480px at 82% -8%, rgba(255, 250, 240, 0.9), rgba(255, 250, 240, 0) 66%),
+          #f2ebdd;
+      }
+      main {
+        width: min(100%, 560px);
+        padding: clamp(28px, 5vw, 48px);
+        border: 1px solid rgba(30, 26, 21, 0.34);
+        background: #fbf6ea;
+        box-shadow: 0 34px 60px -38px rgba(45, 30, 12, 0.55);
+      }
+      p.kicker {
+        margin: 0 0 22px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #8b2b20;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 3rem);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+      }
+      h1 em {
+        color: #8b2b20;
+        font-weight: 400;
+      }
+      p.copy {
+        margin: 18px 0 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #40382e;
+      }
+      a.back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        margin-top: 26px;
+        padding: 0 20px;
+        background: #8b2b20;
+        color: #fdf6ea;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 2px;
+      }
+      a.back:hover {
+        background: #6c1f17;
+      }
+      a.back:focus-visible {
+        outline: 2px solid #8b2b20;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">Portfolio catalogue · 404</p>
+      <h1>This page is not <em>in the catalogue.</em></h1>
+      <p class="copy">
+        The address you followed does not match any entry. Return to the Index Desk and pull a card from the ten
+        available works.
+      </p>
+      <a class="back" href="/">Open the catalogue</a>
+    </main>
+  </body>
+</html>

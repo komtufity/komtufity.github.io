@@ -1,0 +1,29 @@
+{
+  "name": "rais-portfolio-catalogue",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A paper catalogue and interactive 3D index desk for ten portfolio sites by Sri Kusumo Fathoni Rais.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "plates": "node scripts/make-plates.mjs",
+    "verify": "node scripts/verify-hub.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,38 @@
+/* Design tokens — a warm paper catalogue: cream stock, ink, oxblood and brass. */
+:root {
+  --paper: #f2ebdd;
+  --paper-deep: #e9dfcd;
+  --paper-catalogue: #ede4d3;
+  --paper-soft: #f9f4e9;
+  --paper-card: #fcf8ef;
+
+  --ink: #1e1a15;
+  --ink-strong: #14110d;
+  --ink-soft: #40382e;
+  --ink-muted: #685c4e;
+  --ink-faint: #897b69;
+
+  --rule: rgba(30, 26, 21, 0.14);
+  --rule-strong: rgba(30, 26, 21, 0.34);
+  --oxblood: #8b2b20;
+  --oxblood-deep: #6c1f17;
+  --oxblood-soft: rgba(139, 43, 32, 0.1);
+  --brass: #a67a3e;
+  --brass-light: #d2ac6e;
+
+  --night: #17130f;
+  --night-soft: #211b15;
+  --night-text: #f3ebdd;
+  --night-muted: #b6a791;
+
+  --serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --gutter: clamp(20px, 4.2vw, 56px);
+  --maxw: 1240px;
+  --header-h: 68px;
+  --ease: cubic-bezier(0.22, 0.75, 0.22, 1);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+}
